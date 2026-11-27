@@ -1,0 +1,26 @@
+/* LayerLab global page transition */
+#llPageLoader {
+  position: fixed; inset: 0; z-index: 99999; display: grid; place-items: center;
+  overflow: hidden; background: #090b18; opacity: 1; visibility: visible;
+  transition: opacity .55s ease, visibility .55s ease;
+}
+#llPageLoader::before, #llPageLoader::after {
+  content: ""; position: absolute; width: min(72vw, 620px); aspect-ratio: 1;
+  border-radius: 50%; filter: blur(80px); opacity: .22; pointer-events: none;
+}
+#llPageLoader::before { background: #2196ff; top: -35%; left: -20%; }
+#llPageLoader::after { background: #a855f7; right: -25%; bottom: -40%; }
+#llPageLoader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.ll-loader-content { position: relative; z-index: 1; display: grid; justify-items: center; gap: 22px; }
+.ll-loader-mark { width: 76px; height: 76px; display: grid; place-items: center; position: relative; }
+.ll-loader-mark::before, .ll-loader-mark::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(65,160,255,.75); border-radius: 19px; transform: rotate(45deg); animation: ll-loader-spin 2.8s linear infinite; box-shadow: 0 0 28px rgba(33,150,255,.16), inset 0 0 22px rgba(168,85,247,.12); }
+.ll-loader-mark::after { inset: 10px; border-color: rgba(168,85,247,.8); border-radius: 13px; animation-direction: reverse; animation-duration: 2.1s; }
+.ll-loader-mark i { color: #eaf3ff; font-size: 27px; text-shadow: 0 0 20px rgba(33,150,255,.8); }
+.ll-loader-name { color: #edf2ff; font: 800 18px/1.2 Inter, sans-serif; letter-spacing: 4px; }
+.ll-loader-name span { color: #49a9ff; }
+.ll-loader-caption { color: #8ea2c5; font: 500 11px/1.5 Vazirmatn, sans-serif; letter-spacing: .3px; }
+.ll-loader-track { width: 150px; height: 3px; overflow: hidden; border-radius: 20px; background: rgba(148,163,184,.16); }
+.ll-loader-track span { display: block; width: 42%; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#2196ff,#a855f7); box-shadow: 0 0 14px rgba(33,150,255,.65); animation: ll-loader-progress 1.35s ease-in-out infinite; }
+@keyframes ll-loader-spin { to { transform: rotate(405deg); } }
+@keyframes ll-loader-progress { 0% { transform: translateX(-130%); } 100% { transform: translateX(360%); } }
+@media (prefers-reduced-motion: reduce) { #llPageLoader *, #llPageLoader::before, #llPageLoader::after { animation-duration: .01ms !important; } }

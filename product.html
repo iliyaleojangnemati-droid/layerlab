@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>product</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="public/style/bootstrap-icons.css">
+  <link rel="stylesheet" href="public/css/base.css">
+    <link rel="stylesheet" href="public/css/page-loader.css">
+    <link rel="stylesheet" href="public/css/global-toast.css">
+  <link rel="stylesheet" href="public/product-page/product-style.css">
+</head>
+
+<body>
+    <div id="llPageLoader" role="status" aria-label="در حال بارگذاری LayerLab">
+      <div class="ll-loader-content">
+        <div class="ll-loader-mark"><i class="bi bi-boxes"></i></div>
+        <div class="ll-loader-name">LAYER<span>LAB</span></div>
+        <div class="ll-loader-caption">در حال آماده‌سازی تجربه شما</div>
+        <div class="ll-loader-track"><span></span></div>
+      </div>
+    </div>
+
+	<header class="header-sticky" id="headerSite"></header>
+
+  <main class="product-page">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="مسیر صفحه">
+        <a href="index.html">خانه</a><i class="bi bi-chevron-left"></i>
+        <a href="shop.html">محصولات</a><i class="bi bi-chevron-left"></i>
+        <span id="breadcrumbProduct">محصول</span>
+      </nav>
+
+      <section class="product-main">
+        <div class="product-gallery">
+          <div class="product-thumbnails" id="productThumbnails" aria-label="تصاویر محصول"></div>
+          <div class="product-main-image image-placeholder" id="mainProductImage">
+            <span>جایگاه تصویر محصول</span>
+            <button class="image-expand" type="button" aria-label="نمایش تصویر بزرگ"><i class="bi bi-arrows-fullscreen"></i></button>
+          </div>
+        </div>
+
+        <div class="product-info">
+          <div class="product-title-row">
+            <div>
+              <p class="product-category" id="productCategory"></p>
+              <h1 id="productTitle">عنوان محصول</h1>
+            </div>
+          </div>
+          <p class="product-short-description" id="productShortDescription"></p>
+          <div class="price-row">
+            <strong id="productPrice"></strong>
+            <del id="productOldPrice" hidden></del>
+          </div>
+
+          <div class="product-option">
+            <div class="option-heading"><strong>انتخاب رنگ</strong><span id="selectedColorLabel"></span></div>
+            <div class="color-options" id="colorOptions"></div>
+          </div>
+
+          <div class="product-option engraving-option" id="engravingOption" hidden>
+            <label for="engravingName">حک نام <small>(اختیاری)</small></label>
+            <div class="engraving-input-wrap">
+              <input id="engravingName" type="text" maxlength="20" placeholder="نام مورد نظر خود را وارد کنید...">
+              <span id="engravingCounter">۰/۲۰</span>
+            </div>
+            <p>نام واردشده مطابق سفارش شما روی محصول چاپ یا حک خواهد شد.</p>
+          </div>
+
+          <div class="quantity-row">
+            <strong>تعداد:</strong>
+            <div class="quantity-control">
+              <button id="quantityMinus" type="button" aria-label="کاهش تعداد"><i class="bi bi-dash-lg"></i></button>
+              <output id="quantityValue">۱</output>
+              <button id="quantityPlus" type="button" aria-label="افزایش تعداد"><i class="bi bi-plus-lg"></i></button>
+            </div>
+          </div>
+
+          <div class="purchase-actions">
+            <button class="btn btn-primary add-to-cart" id="addToCart" type="button"><i class="bi bi-cart3"></i> افزودن به سبد خرید</button>
+            <button class="btn btn-ghost favorite-button--bottom" id="favoriteButtonBottom" type="button" aria-label="افزودن به علاقه‌مندی‌ها"><i class="bi bi-heart"></i></button>
+          </div>
+          <p class="product-feedback" id="productFeedback" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="product-details">
+        <div class="details-tabs" role="tablist" aria-label="اطلاعات محصول">
+          <button class="details-tab is-active" type="button" role="tab" aria-selected="true" data-tab="description">توضیحات محصول</button>
+          <button class="details-tab" type="button" role="tab" aria-selected="false" data-tab="technical">مشخصات فنی</button>
+          <button class="details-tab" type="button" role="tab" aria-selected="false" data-tab="reviews">نظرات کاربران</button>
+        </div>
+        <div class="details-content" id="detailsContent" role="tabpanel"></div>
+      </section>
+
+      <section class="related-section">
+        <div class="section-heading">
+          <h2>کالاهای مشابه</h2>
+          <span></span>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="layerlab-footer" id="footerSite"></footer>
+
+	<script src="public/js/page-loader.js"></script>
+<script src="public/js/global-toast.js"></script>
+<script src="public/js/public-Script.js"></script>
+  <script src="public/js/products-data.js"></script>
+  <script src="public/product-page/productS.js"></script>
+</body>
+
+</html>

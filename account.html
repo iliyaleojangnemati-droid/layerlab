@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>account</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="public/style/bootstrap-icons.css">
+  <link rel="stylesheet" href="public/css/base.css">
+    <link rel="stylesheet" href="public/css/page-loader.css">
+    <link rel="stylesheet" href="public/css/global-toast.css">
+  <link rel="stylesheet" href="public/account-page/acc-style.css">
+</head>
+
+<body>
+    <div id="llPageLoader" role="status" aria-label="در حال بارگذاری LayerLab">
+      <div class="ll-loader-content">
+        <div class="ll-loader-mark"><i class="bi bi-boxes"></i></div>
+        <div class="ll-loader-name">LAYER<span>LAB</span></div>
+        <div class="ll-loader-caption">در حال آماده‌سازی تجربه شما</div>
+        <div class="ll-loader-track"><span></span></div>
+      </div>
+    </div>
+
+  <main class="ll-cms" id="llCms">
+    <div class="ll-cms__background" aria-hidden="true"></div>
+    <aside class="ll-sidebar" id="llSidebar">
+      <a class="ll-brand" href="#dashboard" aria-label="LayerLab"><span class="ll-brand__mark"><i
+            class="bi bi-box"></i></span><span>LayerLab</span></a>
+      <nav class="ll-nav" aria-label="منوی پنل کاربری">
+        <a class="ll-nav__link is-active" href="#dashboard" data-page="dashboard"><i
+            class="bi bi-house-door"></i><span>داشبورد</span></a>
+        <a class="ll-nav__link" href="#orders" data-page="orders"><i class="bi bi-cart3"></i><span>سفارش‌های من</span><b
+            class="ll-nav__count">۲</b></a>
+        <a class="ll-nav__link" href="#favorites" data-page="favorites"><i class="bi bi-heart"></i><span>محصولات
+            محبوب</span></a>
+        <a class="ll-nav__link" href="#profile" data-page="profile"><i class="bi bi-person"></i><span>پروفایل
+            کاربری</span></a>
+        <a class="ll-nav__link" href="#wallet" data-page="wallet"><i class="bi bi-wallet2"></i><span>کیف پول و
+            تراکنش‌ها</span></a>
+        <a class="ll-nav__link" href="#support" data-page="support"><i class="bi bi-headset"></i><span>پشتیبانی</span><b
+            class="ll-nav__count">۳</b></a>
+        <a class="ll-nav__link" href="#settings" data-page="settings"><i class="bi bi-gear"></i><span>تنظیمات
+            حساب</span></a>
+        <button class="ll-nav__link ll-nav__link--button" type="button" id="logoutBtn"><i
+            class="bi bi-box-arrow-right"></i><span>خروج از حساب</span></button>
+      </nav>
+      <div class="ll-sidebar__bottom"><span class="ll-status-dot"></span><span>همراه شما در مسیر ساخت</span></div>
+    </aside>
+
+    <section class="ll-main">
+      <header class="ll-topbar">
+        <button class="ll-icon-button ll-menu-toggle" id="menuToggle" aria-label="باز کردن منو"><i
+            class="bi bi-list"></i></button>
+        <div class="ll-topbar__left">
+          <button class="ll-avatar" id="avatarButton" aria-label="نمایش پروفایل">ع‌م</button>
+          <button class="ll-icon-button" id="notificationButton" aria-label="اعلان‌ها"><i class="bi bi-bell"></i><span
+              class="ll-notification-dot"></span></button>
+          <button class="ll-icon-button" aria-label="حالت شب (غیرفعال)"><i class="bi bi-moon"></i></button>
+          <button class="ll-icon-button" id="fullscreenButton" aria-label="نمایش تمام صفحه"><i
+              class="bi bi-fullscreen"></i></button>
+        </div>
+        <div class="ll-topbar__right">
+          <label class="ll-search"><i class="bi bi-search"></i><input id="globalSearch" type="search"
+              placeholder="جست‌وجو در سفارش‌ها، محصولات و تیکت‌ها..." autocomplete="off"><kbd>⌘ K</kbd></label>
+          <span class="ll-topbar__date" id="todayLabel"></span>
+        </div>
+      </header>
+
+      <!-- داشبورد: محتوای اصلی این بخش بدون تغییر نگه داشته شده است. -->
+      <div class="ll-content" id="dashboard">
+        <section class="ll-welcome ll-panel">
+          <div class="ll-welcome__copy">
+            <span class="ll-eyebrow"><span class="ll-status-dot"></span> پنل اختصاصی مشتریان</span>
+            <h1>سلام، <span id="welcomeName">علی محمدی!</span></h1>
+            <p>به فضای اختصاصی خودت در LayerLab خوش آمدی. سفارش‌ها، محصولات دلخواه و درخواست‌های ساختت را از اینجا
+              مدیریت
+              کن.</p>
+            <a class="btn btn-primary btn-sm" href="#profile" data-page-link="profile">مشاهده پروفایل <i
+                class="bi bi-arrow-left"></i></a>
+          </div>
+          <div class="ll-welcome__rank">
+            <div class="ll-rank-card"><span>سطح کاربری شما</span><strong>مشتری ویژه</strong><i class="bi bi-stars"></i>
+            </div>
+            <div class="ll-rank-card"><span>امتیاز شما</span><strong>۲٬۸۵۰</strong><i class="bi bi-gem"></i></div>
+          </div>
+        </section>
+        <section class="ll-stats" aria-label="خلاصه حساب">
+          <article class="ll-stat-card ll-panel">
+            <div class="ll-stat-card__icon"><i class="bi bi-box-seam"></i></div>
+            <div><span>محصولات خریداری‌شده</span><strong id="purchasedCount">۱۲</strong></div><small
+              class="ll-trend">+۱۲٪</small>
+          </article>
+          <article class="ll-stat-card ll-panel">
+            <div class="ll-stat-card__icon"><i class="bi bi-cart-check"></i></div>
+            <div><span>سفارش‌های موفق</span><strong id="successfulCount">۸</strong></div><small
+              class="ll-trend">+۸٪</small>
+          </article>
+          <article class="ll-stat-card ll-panel">
+            <div class="ll-stat-card__icon"><i class="bi bi-wallet2"></i></div>
+            <div><span>موجودی حساب</span><strong class="ll-stat-card__amount">۱٬۲۵۰٬۰۰۰ <small>تومان</small></strong>
+            </div><small class="ll-trend">+۲۰٪</small>
+          </article>
+          <article class="ll-stat-card ll-panel">
+            <div class="ll-stat-card__icon"><i class="bi bi-headset"></i></div>
+            <div><span>تیکت‌های پشتیبانی</span><strong>۳</strong></div><small class="ll-trend">۰٪</small>
+          </article>
+        </section>
+        <section class="ll-dashboard-grid">
+          <article class="ll-panel ll-activity">
+            <div class="ll-section-heading">
+              <div>
+                <h2>وضعیت فعالیت شما</h2>
+              </div><span class="ll-period">۳۰ روز گذشته</span>
+            </div>
+            <div class="ll-activity-summary">
+              <div class="ll-activity-summary__main"><strong>۴</strong><span>درخواست فعال</span><small>در حال بررسی یا
+                  اجرا</small></div>
+              <div class="ll-activity-summary__side">
+                <div><span class="ll-mini-dot ll-mini-dot--blue"></span><span>در حال بررسی</span><b>۱</b></div>
+                <div><span class="ll-mini-dot ll-mini-dot--purple"></span><span>در مرحله تولید</span><b>۲</b></div>
+                <div><span class="ll-mini-dot ll-mini-dot--green"></span><span>آماده تحویل</span><b>۱</b></div>
+              </div>
+            </div>
+            <div class="ll-progress-track"><span style="width:72%"></span></div>
+            <p class="ll-activity-note"><i class="bi bi-info-circle"></i> آخرین به‌روزرسانی وضعیت سفارش‌ها: امروز، ساعت
+              ۱۰:۳۰</p>
+          </article>
+          <article class="ll-panel ll-orders" id="orders">
+            <div class="ll-section-heading">
+              <div>
+                <h2>سفارش‌های اخیر</h2>
+              </div><a href="#orders" class="ll-text-link" data-page-link="orders">مشاهده همه <i
+                  class="bi bi-arrow-left"></i></a>
+            </div>
+            <div class="ll-order-list" id="orderList">
+              <article class="ll-order-row" data-search="چاپ سه‌بعدی قطعه صنعتی تکمیل شده">
+                <div class="ll-order-thumb ll-image-placeholder"><span>تصویر محصول</span></div>
+                <div class="ll-order-info"><strong>چاپ سه‌بعدی قطعه صنعتی</strong><small>کد سفارش: LL-2048 · ۲ روز
+                    پیش</small></div><span class="ll-status ll-status--success">تکمیل شده</span>
+              </article>
+              <article class="ll-order-row" data-search="طراحی قالب صنعتی پیشرفته در حال پردازش">
+                <div class="ll-order-thumb ll-image-placeholder"><span>تصویر محصول</span></div>
+                <div class="ll-order-info"><strong>طراحی قالب صنعتی پیشرفته</strong><small>کد سفارش: LL-2045 · ۳ روز
+                    پیش</small></div><span class="ll-status ll-status--progress">در حال پردازش</span>
+              </article>
+              <article class="ll-order-row" data-search="ماشین‌کاری CNC قطعه دقیق انتظار پرداخت">
+                <div class="ll-order-thumb ll-image-placeholder"><span>تصویر محصول</span></div>
+                <div class="ll-order-info"><strong>ماشین‌کاری CNC قطعه دقیق</strong><small>کد سفارش: LL-2039 · ۵ روز
+                    پیش</small></div><span class="ll-status ll-status--pending">در انتظار پرداخت</span>
+              </article>
+            </div>
+          </article>
+        </section>
+        <section class="ll-bottom-grid">
+          <article class="ll-panel ll-quick">
+            <div class="ll-section-heading">
+              <div>
+                <h2>دسترسی سریع</h2>
+              </div>
+            </div>
+            <div class="ll-quick__grid">
+              <button class="ll-quick-link" data-open="wallet"><i class="bi bi-wallet2"></i><span>مدیریت کیف
+                  پول</span></button>
+              <button class="ll-quick-link" data-open="consult"><i class="bi bi-chat-dots"></i><span>درخواست
+                  مشاوره</span></button>
+              <button class="ll-quick-link" data-open="orders"><i class="bi bi-cart3"></i><span>مشاهده
+                  سفارش‌ها</span></button>
+              <button class="ll-quick-link" data-open="support"><i class="bi bi-headset"></i><span>ثبت تیکت
+                  پشتیبانی</span></button>
+            </div>
+          </article>
+          <article class="ll-panel ll-idea">
+            <div class="ll-idea__copy">
+              <h2>طرح جدیدی در ذهن دارید؟</h2>
+              <p>با ما در ارتباط باشید تا ایده تان را به موفقیت نبدیل کنیم.</p><button class="btn btn-primary btn-sm"
+                id="newRequestButton">ارسال درخواست <i class="bi bi-arrow-left"></i></button>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- صفحات تکمیلی؛ داده‌ها در این نسخه نمونه هستند. -->
+      <div class="ll-content ll-page is-hidden" id="page-orders" data-view="orders">
+        <div class="ll-page-heading">
+          <div><span class="ll-eyebrow">پیگیری و مدیریت خریدها</span>
+            <h1>سفارش‌های من</h1>
+            <p>وضعیت سفارش‌ها، جزئیات و مراحل انجام هر درخواست را دنبال کنید.</p>
+          </div><span class="ll-page-heading__icon"><i class="bi bi-box-seam"></i></span>
+        </div>
+        <div class="ll-page-stats">
+          <article class="ll-panel ll-mini-stat"><span>همه سفارش‌ها</span><strong>۸</strong></article>
+          <article class="ll-panel ll-mini-stat"><span>در حال انجام</span><strong>۲</strong></article>
+          <article class="ll-panel ll-mini-stat"><span>تکمیل‌شده</span><strong>۵</strong></article>
+          <article class="ll-panel ll-mini-stat"><span>نیازمند پرداخت</span><strong>۱</strong></article>
+        </div>
+        <section class="ll-panel ll-page-panel">
+          <div class="ll-panel-head">
+            <div>
+              <h2>فهرست سفارش‌ها</h2>
+              <p>آخرین سفارش‌های ثبت‌شده در حساب شما</p>
+            </div><span class="ll-soft-chip">۸ سفارش</span>
+          </div>
+          <div class="ll-filter-row"><button class="ll-filter is-selected" data-filter="all">همه</button><button
+              class="ll-filter" data-filter="progress">در حال انجام</button><button class="ll-filter"
+              data-filter="success">تکمیل‌شده</button><button class="ll-filter" data-filter="pending">در انتظار
+              پرداخت</button></div>
+          <div class="ll-data-list">
+            <article class="ll-data-row" data-state="success">
+              <div class="ll-product-thumb"><i class="bi bi-box"></i></div>
+              <div class="ll-data-main"><strong>چاپ سه‌بعدی قطعه صنعتی</strong><small>LL-2048 <span>•</span> ثبت: ۲۴
+                  آبان
+                  ۱۴۰۵</small></div><span class="ll-status ll-status--success">تکمیل شده</span><strong
+                class="ll-row-price">۲٬۸۰۰٬۰۰۰ تومان</strong><button class="ll-outline-btn"
+                data-detail="جزئیات سفارش LL-2048">جزئیات</button>
+            </article>
+            <article class="ll-data-row" data-state="progress">
+              <div class="ll-product-thumb"><i class="bi bi-box"></i></div>
+              <div class="ll-data-main"><strong>طراحی قالب صنعتی پیشرفته</strong><small>LL-2045 <span>•</span> ثبت: ۲۲
+                  آبان ۱۴۰۵</small></div><span class="ll-status ll-status--progress">در حال پردازش</span><strong
+                class="ll-row-price">۶٬۴۰۰٬۰۰۰ تومان</strong><button class="ll-outline-btn"
+                data-detail="جزئیات سفارش LL-2045">جزئیات</button>
+            </article>
+            <article class="ll-data-row" data-state="pending">
+              <div class="ll-product-thumb"><i class="bi bi-box"></i></div>
+              <div class="ll-data-main"><strong>ماشین‌کاری CNC قطعه دقیق</strong><small>LL-2039 <span>•</span> ثبت: ۲۰
+                  آبان ۱۴۰۵</small></div><span class="ll-status ll-status--pending">در انتظار پرداخت</span><strong
+                class="ll-row-price">۱٬۹۵۰٬۰۰۰ تومان</strong><button class="ll-outline-btn"
+                data-detail="جزئیات سفارش LL-2039">جزئیات</button>
+            </article>
+            <article class="ll-data-row" data-state="success">
+              <div class="ll-product-thumb"><i class="bi bi-box"></i></div>
+              <div class="ll-data-main"><strong>طراحی قطعه اختصاصی</strong><small>LL-2031 <span>•</span> ثبت: ۱۵ آبان
+                  ۱۴۰۵</small></div><span class="ll-status ll-status--success">تکمیل شده</span><strong
+                class="ll-row-price">۱٬۲۰۰٬۰۰۰ تومان</strong><button class="ll-outline-btn"
+                data-detail="جزئیات سفارش LL-2031">جزئیات</button>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <div class="ll-content ll-page is-hidden" id="page-favorites" data-view="favorites">
+        <div class="ll-page-heading">
+          <div><span class="ll-eyebrow">لیست انتخاب‌های شما</span>
+            <h1>محصولات محبوب</h1>
+            <p>محصولاتی که برای دسترسی سریع‌تر ذخیره کرده‌اید.</p>
+          </div><span class="ll-page-heading__icon"><i class="bi bi-heart"></i></span>
+        </div>
+        <div class="ll-product-grid products-grid" id="userFavoritesGrid" aria-live="polite"></div>
+      </div>
+
+      <div class="ll-content ll-page is-hidden" id="page-profile" data-view="profile">
+        <div class="ll-page-heading">
+          <div><span class="ll-eyebrow">اطلاعات حساب شما</span>
+            <h1>پروفایل کاربری</h1>
+            <p>اطلاعات شخصی و راه‌های ارتباطی خود را مدیریت کنید.</p>
+          </div><span class="ll-page-heading__icon"><i class="bi bi-person"></i></span>
+        </div>
+        <section class="ll-panel ll-page-panel">
+          <div class="ll-panel-head">
+            <div>
+              <h2>اطلاعات شخصی</h2>
+              <p>اطلاعات زیر صرفاً نمونه هستند.</p>
+            </div><span class="ll-soft-chip">حساب تأییدشده</span>
+          </div>
+          <form class="ll-form-grid" data-demo-form><label>نام و نام خانوادگی<input
+                value="علی محمدی"></label><label>شماره
+              تلفن<input value="۰۹۱۲۱۲۳۴۵۶۷" inputmode="tel"></label><label>پست الکترونیکی<input value="ali@example.com"
+                type="email"></label><label>کد ملی<input value="۰۰۱۲۳۴۵۶۷۸"></label><label class="ll-form-wide">نشانی
+              محل
+              سکونت<textarea rows="3">تهران، خیابان نمونه، پلاک ۱۲</textarea></label>
+            <div class="ll-form-actions"><button class="btn btn-primary btn-sm" type="submit">ذخیره
+                تغییرات</button><span class="ll-form-hint">تغییرات در این نسخه نمایشی ذخیره نمی‌شوند.</span></div>
+          </form>
+        </section>
+      </div>
+
+      <div class="ll-content ll-page is-hidden" id="page-wallet" data-view="wallet">
+        <div class="ll-page-heading">
+          <div><span class="ll-eyebrow">اعتبار و پرداخت‌ها</span>
+            <h1>کیف پول و تراکنش‌ها</h1>
+            <p>موجودی حساب و گردش مالی خود را مشاهده کنید.</p>
+          </div><span class="ll-page-heading__icon"><i class="bi bi-wallet2"></i></span>
+        </div>
+        <section class="ll-wallet-hero ll-panel">
+          <div><span>موجودی قابل استفاده</span><strong>۱٬۲۵۰٬۰۰۰ <small>تومان</small></strong>
+            <p>اعتبار فعلی حساب کاربری شما</p>
+          </div><i class="bi bi-wallet2"></i><button class="btn btn-primary btn-sm"
+            data-detail="افزایش موجودی در نسخه نمایشی فعال نیست.">افزایش موجودی</button>
+        </section>
+        <section class="ll-panel ll-page-panel">
+          <div class="ll-panel-head">
+            <div>
+              <h2>تراکنش‌های اخیر</h2>
+              <p>سوابق واریز و پرداخت حساب</p>
+            </div><span class="ll-soft-chip">۴ تراکنش</span>
+          </div>
+          <div class="ll-data-list">
+            <article class="ll-data-row">
+              <div class="ll-transaction-icon is-positive"><i class="bi bi-arrow-down-left"></i></div>
+              <div class="ll-data-main"><strong>شارژ کیف پول</strong><small>۲۳ آبان ۱۴۰۵ · کد پیگیری ۸۴۲۱</small></div>
+              <span class="ll-transaction-type">واریز</span><strong class="ll-money-positive">+۲٬۰۰۰٬۰۰۰ تومان</strong>
+            </article>
+            <article class="ll-data-row">
+              <div class="ll-transaction-icon"><i class="bi bi-arrow-up-right"></i></div>
+              <div class="ll-data-main"><strong>پرداخت سفارش LL-2045</strong><small>۲۲ آبان ۱۴۰۵ · کد پیگیری
+                  ۷۳۱۰</small>
+              </div><span class="ll-transaction-type">پرداخت</span><strong class="ll-row-price">−۶۰۰٬۰۰۰ تومان</strong>
+            </article>
+            <article class="ll-data-row">
+              <div class="ll-transaction-icon is-positive"><i class="bi bi-arrow-down-left"></i></div>
+              <div class="ll-data-main"><strong>بازگشت وجه سفارش</strong><small>۱۸ آبان ۱۴۰۵ · کد پیگیری ۶۲۱۴</small>
+              </div><span class="ll-transaction-type">واریز</span><strong class="ll-money-positive">+۳۵۰٬۰۰۰
+                تومان</strong>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <div class="ll-content ll-page is-hidden" id="page-support" data-view="support">
+        <div class="ll-page-heading">
+          <div><span class="ll-eyebrow">همراه شما هستیم</span>
+            <h1>مرکز پشتیبانی</h1>
+            <p>سؤالات و درخواست‌های خود را از طریق تیکت با ما در میان بگذارید.</p>
+          </div><span class="ll-page-heading__icon"><i class="bi bi-headset"></i></span>
+        </div>
+        <section class="ll-support-banner ll-panel">
+          <div>
+            <h2>نیاز به راهنمایی دارید؟</h2>
+            <p>تیم پشتیبانی LayerLab آماده پاسخ‌گویی به درخواست‌های شماست.</p>
+          </div><button class="btn btn-primary btn-sm" id="newTicketButton"><i class="bi bi-plus-lg"></i> ثبت تیکت
+            جدید</button>
+        </section>
+        <section class="ll-panel ll-page-panel">
+          <div class="ll-panel-head">
+            <div>
+              <h2>تیکت‌های اخیر</h2>
+              <p>پیگیری گفتگوهای پشتیبانی</p>
+            </div><span class="ll-soft-chip">۳ تیکت</span>
+          </div>
+          <div class="ll-data-list">
+            <article class="ll-data-row">
+              <div class="ll-ticket-icon"><i class="bi bi-chat-left-text"></i></div>
+              <div class="ll-data-main"><strong>پیگیری زمان تحویل سفارش LL-2045</strong><small>کد تیکت: TK-1038 · ۲ ساعت
+                  پیش</small></div><span class="ll-status ll-status--progress">پاسخ داده شد</span><button
+                class="ll-outline-btn" data-detail="گفتگوی نمونه تیکت TK-1038">مشاهده</button>
+            </article>
+            <article class="ll-data-row">
+              <div class="ll-ticket-icon"><i class="bi bi-chat-left-text"></i></div>
+              <div class="ll-data-main"><strong>سؤال درباره متریال چاپ سه‌بعدی</strong><small>کد تیکت: TK-1029 ·
+                  دیروز</small></div><span class="ll-status ll-status--pending">در انتظار پاسخ</span><button
+                class="ll-outline-btn" data-detail="گفتگوی نمونه تیکت TK-1029">مشاهده</button>
+            </article>
+            <article class="ll-data-row">
+              <div class="ll-ticket-icon"><i class="bi bi-chat-left-text"></i></div>
+              <div class="ll-data-main"><strong>راهنمای ثبت سفارش سفارشی</strong><small>کد تیکت: TK-1012 · ۳ روز
+                  پیش</small></div><span class="ll-status ll-status--success">بسته شده</span><button
+                class="ll-outline-btn" data-detail="گفتگوی نمونه تیکت TK-1012">مشاهده</button>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <div class="ll-content ll-page is-hidden" id="page-settings" data-view="settings">
+        <div class="ll-page-heading">
+          <div><span class="ll-eyebrow">شخصی‌سازی حساب</span>
+            <h1>تنظیمات حساب</h1>
+            <p>ترجیحات و گزینه‌های امنیتی حساب خود را مدیریت کنید.</p>
+          </div><span class="ll-page-heading__icon"><i class="bi bi-gear"></i></span>
+        </div>
+        <section class="ll-panel ll-page-panel">
+          <div class="ll-panel-head">
+            <div>
+              <h2>تنظیمات عمومی</h2>
+              <p>ترجیحات حساب کاربری</p>
+            </div>
+          </div>
+          <div class="ll-setting-list">
+            <div class="ll-setting-item">
+              <div><strong>دریافت اعلان‌های سفارش</strong><small>از تغییر وضعیت سفارش‌ها مطلع شوید.</small></div><label
+                class="ll-switch"><input type="checkbox" checked><span></span></label>
+            </div>
+            <div class="ll-setting-item">
+              <div><strong>اعلان‌های پشتیبانی</strong><small>هنگام دریافت پاسخ تیکت اطلاع‌رسانی شود.</small></div><label
+                class="ll-switch"><input type="checkbox" checked><span></span></label>
+            </div>
+            <div class="ll-setting-item">
+              <div><strong>خبرنامه و پیشنهادها</strong><small>اطلاع از محصولات و خدمات جدید LayerLab.</small></div>
+              <label class="ll-switch"><input type="checkbox"><span></span></label>
+            </div>
+          </div>
+        </section>
+        <section class="ll-panel ll-page-panel">
+          <div class="ll-panel-head">
+            <div>
+              <h2>امنیت حساب</h2>
+              <p>مدیریت رمز عبور و دسترسی‌ها</p>
+            </div>
+          </div>
+          <div class="ll-security-row">
+            <div><i class="bi bi-shield-lock"></i><span><strong>رمز عبور</strong><small>آخرین تغییر: بیش از ۳ ماه
+                  پیش</small></span></div><button class="ll-outline-btn"
+              data-detail="امکان تغییر رمز عبور در نسخه نمایشی فعال نیست.">تغییر رمز عبور</button>
+          </div>
+          <div class="ll-security-row">
+            <div><i class="bi bi-phone"></i><span><strong>تأیید شماره همراه</strong><small>شماره همراه شما تأیید شده
+                  است.</small></span></div><span class="ll-status ll-status--success">تأییدشده</span>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="ll-toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <dialog class="ll-dialog" id="requestDialog">
+    <form method="dialog" class="ll-dialog__form" id="requestForm"><button class="ll-dialog__close" value="cancel"
+        aria-label="بستن"><i class="bi bi-x-lg"></i></button><span class="ll-eyebrow">شروع یک همکاری تازه</span>
+      <h2>درخواست ساخت جدید</h2>
+      <p>اطلاعات اولیه ایده‌ات را وارد کن تا تیم LayerLab بررسی آن را آغاز کند.</p><label>عنوان درخواست<input
+          name="title" required maxlength="80" placeholder="مثلاً طراحی و ساخت قطعه اختصاصی"></label><label>نوع
+        خدمت<select name="service" required>
+          <option value="">انتخاب خدمت</option>
+          <option>طراحی قطعه صنعتی</option>
+          <option>طراحی و چاپ سه‌بعدی</option>
+          <option>ماشین‌کاری CNC</option>
+          <option>طراحی و ساخت قالب</option>
+          <option>مهندسی معکوس</option>
+          <option>تولید مجموعه صنعتی</option>
+        </select></label><label>توضیحات<textarea name="description" rows="3"
+          placeholder="توضیح کوتاهی درباره نیازت بنویس..."></textarea></label><button
+        class="btn btn-primary btn-sm" type="submit">ثبت درخواست آزمایشی <i class="bi bi-arrow-left"></i></button>
+    </form>
+  </dialog>
+  <dialog class="ll-dialog ll-dialog--small" id="infoDialog">
+    <form method="dialog" class="ll-dialog__form"><button class="ll-dialog__close" value="cancel" aria-label="بستن"><i
+          class="bi bi-x-lg"></i></button><span class="ll-eyebrow">LayerLab</span>
+      <h2 id="infoTitle">جزئیات</h2>
+      <p id="infoText"></p><button class="btn btn-primary btn-sm" value="cancel">متوجه شدم</button>
+    </form>
+  </dialog>
+  <dialog class="ll-dialog ll-dialog--small" id="ticketDialog">
+    <form method="dialog" class="ll-dialog__form" id="ticketForm"><button class="ll-dialog__close" value="cancel"
+        aria-label="بستن"><i class="bi bi-x-lg"></i></button><span class="ll-eyebrow">ارتباط با تیم LayerLab</span>
+      <h2>ثبت تیکت جدید</h2><label>موضوع تیکت<input required maxlength="80"
+          placeholder="موضوع درخواست شما"></label><label>دسته‌بندی<select required>
+          <option value="">انتخاب دسته‌بندی</option>
+          <option>پیگیری سفارش</option>
+          <option>سؤال فنی</option>
+          <option>پرداخت و کیف پول</option>
+          <option>سایر موارد</option>
+        </select></label><label>شرح درخواست<textarea rows="4" required
+          placeholder="پیام خود را بنویسید..."></textarea></label><button class="btn btn-primary btn-sm"
+        type="submit">ثبت تیکت آزمایشی</button>
+    </form>
+  </dialog>
+
+  <script src="public/js/page-loader.js"></script>
+<script src="public/js/global-toast.js"></script>
+<script src="public/js/products-data.js"></script>
+<script src="public/account-page/accS.js"></script>
+</body>
+
+</html>

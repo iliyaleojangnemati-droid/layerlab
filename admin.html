@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>admin-panel</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="public/style/bootstrap-icons.css">
+        <link rel="stylesheet" href="public/css/base.css">
+    <link rel="stylesheet" href="public/css/page-loader.css">
+    <link rel="stylesheet" href="public/css/global-toast.css">
+        <link rel="stylesheet" href="public/admin-panel/admin-style.css">
+    </head>
+
+    <body>
+    <div id="llPageLoader" role="status" aria-label="در حال بارگذاری LayerLab">
+      <div class="ll-loader-content">
+        <div class="ll-loader-mark"><i class="bi bi-boxes"></i></div>
+        <div class="ll-loader-name">LAYER<span>LAB</span></div>
+        <div class="ll-loader-caption">در حال آماده‌سازی تجربه شما</div>
+        <div class="ll-loader-track"><span></span></div>
+      </div>
+    </div>
+
+        <main class="ll-admin" id="llAdmin">
+        <div class="ll-admin__background" aria-hidden="true"></div>
+
+        <aside class="ll-admin-sidebar" id="llAdminSidebar">
+            <a class="ll-admin-brand" href="#dashboard">
+            <span class="ll-admin-brand__mark"><i class="bi bi-box"></i></span><span>LayerLab</span><small>ADMIN</small>
+            </a>
+            <div class="ll-admin-sidebar__label">مدیریت اصلی</div>
+            <nav class="ll-admin-nav" aria-label="منوی مدیریت">
+            <button class="ll-admin-nav__link is-active" data-page="dashboard"><i class="bi bi-grid-1x2"></i><span>داشبورد</span></button>
+            <button class="ll-admin-nav__link" data-page="products"><i class="bi bi-box-seam"></i><span>مدیریت محصولات</span><b id="navProductsCount">۱۲</b></button>
+            <button class="ll-admin-nav__link" data-page="categories"><i class="bi bi-tags"></i><span>دسته‌بندی‌ها</span></button>
+            <button class="ll-admin-nav__link" data-page="orders"><i class="bi bi-cart-check"></i><span>سفارش‌های فروشگاه</span><b>۵</b></button>
+            <button class="ll-admin-nav__link" data-page="custom"><i class="bi bi-tools"></i><span>درخواست‌های سفارشی</span><b class="is-alert">۴</b></button>
+            <button class="ll-admin-nav__link" data-page="users"><i class="bi bi-people"></i><span>مدیریت کاربران</span></button>
+            <button class="ll-admin-nav__link" data-page="tickets"><i class="bi bi-headset"></i><span>تیکت‌های پشتیبانی</span><b class="is-alert">۳</b></button>
+            <button class="ll-admin-nav__link" data-page="services"><i class="bi bi-diagram-3"></i><span>مدیریت خدمات</span></button>
+            <button class="ll-admin-nav__link" data-page="transactions"><i class="bi bi-wallet2"></i><span>تراکنش‌ها</span></button>
+            <div class="ll-admin-sidebar__label ll-admin-sidebar__label--spaced">سیستم</div>
+            <button class="ll-admin-nav__link" data-page="reports"><i class="bi bi-graph-up-arrow"></i><span>گزارش‌ها</span></button>
+            <button class="ll-admin-nav__link" data-page="settings"><i class="bi bi-gear"></i><span>تنظیمات پنل</span></button>
+            </nav>
+            <div class="ll-admin-sidebar__bottom"><span class="ll-admin-online"></span>سامانه مدیریت فعال است</div>
+        </aside>
+
+        <section class="ll-admin-main">
+            <header class="ll-admin-topbar">
+            <button class="ll-admin-icon-btn ll-admin-menu-toggle" id="adminMenuToggle" aria-label="باز کردن منو"><i class="bi bi-list"></i></button>
+            <div class="ll-admin-topbar__tools">
+                <button class="ll-admin-icon-btn" id="fullscreenButton" aria-label="نمایش تمام صفحه"><i class="bi bi-fullscreen"></i></button>
+                <button class="ll-admin-icon-btn" aria-label="حالت شب (غیرفعال)"><i class="bi bi-moon"></i></button>
+                <button class="ll-admin-icon-btn" id="adminNotifications" aria-label="اعلان‌ها"><i class="bi bi-bell"></i><span class="ll-admin-notification-dot"></span></button>
+                <button class="ll-admin-avatar" title="مدیر سیستم">م‌س</button>
+            </div>
+            <div class="ll-admin-topbar__search">
+                <span id="adminToday" class="ll-admin-date"></span>
+                <label class="ll-admin-search"><i class="bi bi-search"></i><input id="adminGlobalSearch" type="search" placeholder="جست‌وجو در محصولات، کاربران، سفارش‌ها و تیکت‌ها..."><kbd>⌘ K</kbd></label>
+            </div>
+            </header>
+
+            <div class="ll-admin-content">
+            <div class="ll-admin-page is-active" data-view="dashboard">
+                <!-- <div role="note" style="margin-bottom:16px;padding:10px 14px;border:1px solid rgb(var(--color-primary)/.35);border-radius:12px;background:rgb(var(--color-primary)/.07);color:rgb(var(--color-muted));font-size:.82rem">نسخه نمایشی LayerLab: اطلاعات نمونه و تغییرات این پنل فقط در مرورگر فعلی ذخیره می‌شوند؛ این صفحه هنوز پنل مدیریت امن و متصل به سرور نیست.</div> -->
+                <section class="ll-admin-welcome ll-admin-panel">
+                <div class="ll-admin-welcome__copy">
+                    <span class="ll-admin-eyebrow"><span class="ll-admin-online"></span> مرکز مدیریت LayerLab</span>
+                    <h1>خوش آمدید، مدیر سیستم</h1>
+                    <p>از این بخش می‌توانید محصولات، سفارش‌ها، کاربران و درخواست‌های ساخت سفارشی را مدیریت کنید و بر عملکرد مجموعه نظارت داشته باشید.</p>
+                    <button class="btn btn-primary btn-sm" data-go="orders">بررسی سفارش‌های جدید <i class="bi bi-arrow-left"></i></button>
+                </div>
+                <div class="ll-admin-welcome__visual" aria-hidden="true"></div>
+                </section>
+
+                <section class="ll-admin-stats">
+                <article class="ll-admin-stat ll-admin-panel"><span class="ll-admin-stat__icon"><i class="bi bi-currency-exchange"></i></span><div><small>فروش کل این ماه</small><strong>۸۴٬۵۰۰٬۰۰۰ <em>تومان</em></strong><b class="positive">۱۲٪+ نسبت به ماه قبل</b></div></article>
+                <article class="ll-admin-stat ll-admin-panel"><span class="ll-admin-stat__icon purple"><i class="bi bi-cart-check"></i></span><div><small>سفارش‌های ثبت‌شده</small><strong id="statOrders">۱۲۸</strong><b class="positive">۸٪+ نسبت به ماه قبل</b></div></article>
+                <article class="ll-admin-stat ll-admin-panel"><span class="ll-admin-stat__icon"><i class="bi bi-people"></i></span><div><small>کاربران عضو</small><strong id="statUsers">۱٬۲۴۸</strong><b class="positive">۲۱ کاربر جدید</b></div></article>
+                <article class="ll-admin-stat ll-admin-panel"><span class="ll-admin-stat__icon purple"><i class="bi bi-tools"></i></span><div><small>درخواست سفارشی فعال</small><strong id="statCustom">۴</strong><b class="attention">نیازمند بررسی</b></div></article>
+                </section>
+
+                <section class="ll-admin-dashboard-grid">
+                <article class="ll-admin-panel ll-admin-chart-panel">
+                    <div class="ll-admin-section-head"><div><span class="ll-admin-eyebrow">عملکرد فروش</span><h2>نمای کلی درآمد</h2></div><select class="ll-admin-select" id="chartPeriod"><option>۷ روز اخیر</option><option>۳۰ روز اخیر</option><option>۱۲ ماه اخیر</option></select></div>
+                    <div class="ll-admin-chart" aria-label="نمودار نمایشی درآمد">
+                    <div class="ll-admin-chart__y"><span>۱۰۰م</span><span>۷۵م</span><span>۵۰م</span><span>۲۵م</span><span>۰</span></div>
+                    <div class="ll-admin-chart__plot"><div class="ll-admin-chart__grid"></div><svg viewBox="0 0 700 190" preserveAspectRatio="none" role="img" aria-label="روند افزایشی درآمد"><defs><linearGradient id="adminChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2196ff" stop-opacity=".35"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></linearGradient></defs><path d="M0 155 C55 145 65 110 115 125 S190 95 235 110 S300 65 350 88 S420 105 465 60 S535 80 580 42 S650 58 700 15 L700 190 L0 190Z" fill="url(#adminChartFill)"/><path d="M0 155 C55 145 65 110 115 125 S190 95 235 110 S300 65 350 88 S420 105 465 60 S535 80 580 42 S650 58 700 15" fill="none" stroke="#399dff" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><div class="ll-admin-chart__x"><span>شنبه</span><span>یکشنبه</span><span>دوشنبه</span><span>سه‌شنبه</span><span>چهارشنبه</span><span>پنجشنبه</span><span>جمعه</span></div></div>
+                    </div>
+                </article>
+                <article class="ll-admin-panel ll-admin-pending">
+                    <div class="ll-admin-section-head"><div><span class="ll-admin-eyebrow">نیازمند اقدام</span><h2>کارهای در انتظار</h2></div><i class="bi bi-hourglass-split"></i></div>
+                    <button class="ll-admin-pending-row" data-go="custom"><span class="ll-admin-pending-icon purple"><i class="bi bi-tools"></i></span><span>درخواست سفارشی جدید</span><b>۴</b></button>
+                    <button class="ll-admin-pending-row" data-go="orders"><span class="ll-admin-pending-icon"><i class="bi bi-credit-card"></i></span><span>سفارش در انتظار پرداخت</span><b>۲</b></button>
+                    <button class="ll-admin-pending-row" data-go="tickets"><span class="ll-admin-pending-icon purple"><i class="bi bi-chat-left-text"></i></span><span>تیکت پاسخ‌داده‌نشده</span><b>۳</b></button>
+                    <button class="ll-admin-pending-row" data-go="products"><span class="ll-admin-pending-icon"><i class="bi bi-box-seam"></i></span><span>محصولات کم‌موجودی</span><b>۵</b></button>
+                </article>
+                </section>
+
+                <section class="ll-admin-dashboard-grid ll-admin-dashboard-grid--bottom">
+                <article class="ll-admin-panel ll-admin-table-panel">
+                    <div class="ll-admin-section-head"><div><span class="ll-admin-eyebrow">آخرین فعالیت‌ها</span><h2>سفارش‌های اخیر</h2></div><button class="ll-admin-text-btn" data-go="orders">مشاهده همه <i class="bi bi-arrow-left"></i></button></div>
+                    <div class="ll-admin-table-wrap"><table class="ll-admin-table"><thead><tr><th>شماره سفارش</th><th>مشتری</th><th>مبلغ</th><th>وضعیت</th></tr></thead><tbody id="dashboardOrders"></tbody></table></div>
+                </article>
+                <article class="ll-admin-panel ll-admin-quick">
+                    <div class="ll-admin-section-head"><div><span class="ll-admin-eyebrow">میان‌برها</span><h2>دسترسی سریع</h2></div></div>
+                    <div class="ll-admin-quick-grid">
+                    <button data-action="add-product"><i class="bi bi-plus-square"></i><span>افزودن محصول</span></button>
+                    <button data-go="custom"><i class="bi bi-tools"></i><span>بررسی درخواست‌ها</span></button>
+                    <button data-go="users"><i class="bi bi-person-plus"></i><span>مشاهده کاربران</span></button>
+                    <button data-go="tickets"><i class="bi bi-chat-dots"></i><span>پاسخ به تیکت</span></button>
+                    </div>
+                </article>
+                </section>
+            </div>
+
+            <div class="ll-admin-page" data-view="products">
+                <div class="ll-admin-page-head"><div><span class="ll-admin-eyebrow">فروشگاه</span><h1>مدیریت محصولات</h1><p>محصولات فروشگاه را ایجاد، ویرایش یا از فهرست خارج کنید.</p></div><button class="btn btn-primary btn-sm" data-action="add-product"><i class="bi bi-plus-lg"></i> افزودن محصول جدید</button></div>
+                <section class="ll-admin-panel ll-admin-list-panel"><div class="ll-admin-toolbar"><label class="ll-admin-field-search"><i class="bi bi-search"></i><input id="productSearch" placeholder="جست‌وجوی نام یا کد محصول..."></label><select class="ll-admin-select" id="productCategoryFilter"><option value="">همه دسته‌بندی‌ها</option></select><select class="ll-admin-select" id="productStatusFilter"><option value="">همه وضعیت‌ها</option><option value="فعال">فعال</option><option value="پیش‌نویس">پیش‌نویس</option><option value="ناموجود">ناموجود</option></select></div><div class="ll-admin-table-wrap"><table class="ll-admin-table"><thead><tr><th>محصول</th><th>دسته‌بندی</th><th>قیمت</th><th>موجودی</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="productsTable"></tbody></table></div></section>
+            </div>
+
+            <div class="ll-admin-page" data-view="categories">
+                <div class="ll-admin-page-head"><div><span class="ll-admin-eyebrow">ساختار فروشگاه</span><h1>دسته‌بندی‌ها</h1><p>دسته‌بندی‌های محصولات را مدیریت کنید یا دسته جدید بسازید.</p></div><button class="btn btn-primary btn-sm" data-action="add-category"><i class="bi bi-plus-lg"></i> دسته‌بندی جدید</button></div>
+                <section class="ll-admin-category-grid" id="categoriesGrid"></section>
+            </div>
+
+            <div class="ll-admin-page" data-view="orders">
+                <div class="ll-admin-page-head"><div><span class="ll-admin-eyebrow">فروشگاه</span><h1>سفارش‌های فروشگاه</h1><p>جزئیات سفارش‌های ثبت‌شده و وضعیت آماده‌سازی آن‌ها.</p></div></div>
+                <section class="ll-admin-panel ll-admin-list-panel"><div class="ll-admin-toolbar"><label class="ll-admin-field-search"><i class="bi bi-search"></i><input id="ordersSearch" placeholder="جست‌وجوی کد سفارش یا مشتری..."></label><select class="ll-admin-select" id="ordersFilter"><option value="">همه وضعیت‌ها</option><option>در انتظار پرداخت</option><option>در حال پردازش</option><option>ارسال شده</option><option>تکمیل شده</option><option>لغو شده</option></select></div><div class="ll-admin-table-wrap"><table class="ll-admin-table"><thead><tr><th>کد سفارش</th><th>مشتری</th><th>تاریخ</th><th>اقلام</th><th>مبلغ کل</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="ordersTable"></tbody></table></div></section>
+            </div>
+
+            <div class="ll-admin-page" data-view="custom">
+                <div class="ll-admin-page-head"><div><span class="ll-admin-eyebrow">تولید اختصاصی</span><h1>درخواست‌های سفارشی</h1><p>درخواست ساخت مشتری را بررسی کنید، قیمت پیشنهادی ثبت کنید و تأیید مشتری را پیگیری کنید.</p></div></div>
+                <section class="ll-admin-panel ll-admin-list-panel"><div class="ll-admin-toolbar"><label class="ll-admin-field-search"><i class="bi bi-search"></i><input id="customSearch" placeholder="جست‌وجوی کد، نام یا نوع درخواست..."></label><select class="ll-admin-select" id="customFilter"><option value="">همه وضعیت‌ها</option><option>جدید</option><option>در حال بررسی</option><option>قیمت ارسال‌شده</option><option>تأیید مشتری</option><option>در حال تولید</option><option>تکمیل شده</option></select></div><div class="ll-admin-table-wrap"><table class="ll-admin-table"><thead><tr><th>کد درخواست</th><th>مشتری</th><th>شرح درخواست</th><th>تاریخ</th><th>قیمت پیشنهادی</th><th>تأیید مشتری</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="customTable"></tbody></table></div></section>
+            </div>
+
+            <div class="ll-admin-page" data-view="users">
+                <div class="ll-admin-page-head"><div><span class="ll-admin-eyebrow">اعضای LayerLab</span><h1>مدیریت کاربران</h1><p>فهرست کاربران ثبت‌نام‌شده و اطلاعات پایه حساب آن‌ها.</p></div></div>
+                <section class="ll-admin-panel ll-admin-list-panel"><div class="ll-admin-toolbar"><label class="ll-admin-field-search"><i class="bi bi-search"></i><input id="usersSearch" placeholder="جست‌وجوی نام، ایمیل یا شماره تماس..."></label><select class="ll-admin-select" id="usersFilter"><option value="">همه کاربران</option><option>فعال</option><option>مسدود</option></select></div><div class="ll-admin-table-wrap"><table class="ll-admin-table"><thead><tr><th>کاربر</th><th>شماره تماس</th><th>ایمیل</th><th>تاریخ عضویت</th><th>تعداد سفارش</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody id="usersTable"></tbody></table></div></section>
+            </div>
+
+            <div class="ll-admin-page" data-view="tickets">
+                <div class="ll-admin-page-head"><div><span class="ll-admin-eyebrow">ارتباط با مشتری</span><h1>تیکت‌های پشتیبانی</h1><p>پیام کاربران را بررسی کنید و پاسخ خود را در همان گفت‌وگو ثبت کنید.</p></div></div>
+                <section class="ll-admin-ticket-layout"><div class="ll-admin-panel ll-admin-ticket-list" id="ticketList"></div><article class="ll-admin-panel ll-admin-ticket-detail" id="ticketDetail"><div class="ll-admin-empty"><i class="bi bi-chat-square-text"></i><strong>یک تیکت را انتخاب کنید</strong><span>برای مشاهده پیام‌ها و پاسخ‌گویی، یکی از تیکت‌ها را انتخاب کنید.</span></div></article></section>
+            </div>
+
+            <div class="ll-admin-page" data-view="services">
+                <div class="ll-admin-page-head"><div><span class="ll-admin-eyebrow">خدمات LayerLab</span><h1>مدیریت خدمات</h1><p>خدمات طراحی صنعتی، چاپ سه‌بعدی، CNC و تولید را مدیریت کنید.</p></div><button class="btn btn-primary btn-sm" data-action="add-service"><i class="bi bi-plus-lg"></i> افزودن خدمت</button></div>
+                <section class="ll-admin-category-grid" id="servicesGrid"></section>
+            </div>
+
+            <div class="ll-admin-page" data-view="transactions">
+                <div class="ll-admin-page-head"><div><span class="ll-admin-eyebrow">امور مالی</span><h1>تراکنش‌ها</h1><p>تراکنش‌های مالی ثبت‌شده در پنل مدیریتی.</p></div></div>
+                <section class="ll-admin-panel ll-admin-list-panel"><div class="ll-admin-toolbar"><label class="ll-admin-field-search"><i class="bi bi-search"></i><input id="transactionsSearch" placeholder="جست‌وجوی شناسه یا نام کاربر..."></label><select class="ll-admin-select" id="transactionsFilter"><option value="">همه تراکنش‌ها</option><option>موفق</option><option>ناموفق</option><option>در انتظار</option></select></div><div class="ll-admin-table-wrap"><table class="ll-admin-table"><thead><tr><th>شناسه تراکنش</th><th>کاربر</th><th>شرح</th><th>تاریخ</th><th>مبلغ</th><th>وضعیت</th></tr></thead><tbody id="transactionsTable"></tbody></table></div></section>
+            </div>
+
+            <div class="ll-admin-page" data-view="reports">
+                <div class="ll-admin-page-head"><div><span class="ll-admin-eyebrow">تحلیل عملکرد</span><h1>گزارش‌ها</h1><p>خلاصه‌ای نمایشی از وضعیت فروش و فعالیت فروشگاه.</p></div><button class="btn btn-ghost btn-sm" id="exportReport"><i class="bi bi-download"></i> خروجی CSV</button></div>
+                <section class="ll-admin-stats ll-admin-stats--reports"><article class="ll-admin-stat ll-admin-panel"><span class="ll-admin-stat__icon"><i class="bi bi-bag-check"></i></span><div><small>میانگین ارزش سفارش</small><strong>۶۶۰٬۰۰۰ <em>تومان</em></strong></div></article><article class="ll-admin-stat ll-admin-panel"><span class="ll-admin-stat__icon purple"><i class="bi bi-person-check"></i></span><div><small>نرخ مشتری بازگشتی</small><strong>۳۸٪</strong></div></article><article class="ll-admin-stat ll-admin-panel"><span class="ll-admin-stat__icon"><i class="bi bi-box-seam"></i></span><div><small>محصولات فعال</small><strong id="reportProducts">۱۲</strong></div></article><article class="ll-admin-stat ll-admin-panel"><span class="ll-admin-stat__icon purple"><i class="bi bi-chat-square-dots"></i></span><div><small>تیکت‌های پاسخ‌داده‌نشده</small><strong id="reportTickets">۳</strong></div></article></section>
+                <section class="ll-admin-panel ll-admin-report-note"><i class="bi bi-info-circle"></i><div><strong>گزارش نمایشی</strong><p>اعداد و نمودارهای این صفحه داده‌های نمونه هستند. پس از اتصال بک‌اند، مقادیر باید از سرویس گزارش‌گیری و پایگاه داده دریافت شوند.</p></div></section>
+            </div>
+
+            <div class="ll-admin-page" data-view="settings">
+                <div class="ll-admin-page-head"><div><span class="ll-admin-eyebrow">پیکربندی</span><h1>تنظیمات پنل</h1><p>تنظیمات پایه محیط مدیریت؛ تغییرات این نسخه فقط نمایشی هستند.</p></div></div>
+                <section class="ll-admin-panel ll-admin-settings"><form id="adminSettingsForm"><label>نام مجموعه<input value="LayerLab"></label><label>ایمیل پشتیبانی<input type="email" value="support@layerlab.example"></label><label>شماره تماس<input value="۰۲۱-۱۲۳۴۵۶۷۸"></label><label>واحد پول<select><option>تومان</option><option>ریال</option></select></label><label class="full">توضیحات کوتاه مجموعه<textarea rows="3">طراحی، ساخت و تولید قطعات با چاپ سه‌بعدی و ماشین‌کاری CNC</textarea></label><div class="full"><button class="btn btn-primary btn-sm" type="submit">ذخیره تنظیمات نمایشی</button></div></form></section>
+            </div>
+            </div>
+        </section>
+
+        <div class="ll-admin-toast-region" id="adminToastRegion" aria-live="polite"></div>
+        <dialog class="ll-admin-dialog" id="adminDialog"><form class="ll-admin-dialog__form" id="adminDialogForm"><button type="button" class="ll-admin-dialog__close" data-close-dialog aria-label="بستن"><i class="bi bi-x-lg"></i></button><div id="adminDialogContent"></div><div class="ll-admin-dialog__actions"><button type="button" class="btn btn-ghost btn-sm" data-close-dialog>انصراف</button><button type="submit" class="btn btn-primary btn-sm">ذخیره اطلاعات</button></div></form></dialog>
+        <div class="ll-admin-overlay" id="adminOverlay"></div>
+        </main>
+
+
+        <script src="public/js/page-loader.js"></script>
+<script src="public/js/global-toast.js"></script>
+<script src="public/admin-panel/adminS.js"></script>
+    </body>
+</html>

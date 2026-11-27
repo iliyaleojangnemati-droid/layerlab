@@ -1,0 +1,539 @@
+
+body{
+  background-image: url('/public/images/Neon\ Crystal\ Ribbons\ on\ Transparent\ Navy.png');
+  background-repeat: no-repeat;
+  background-size: 100% ;
+  /* background-attachment: fixed;  */
+  background-position-y: 960px;
+}
+
+.hero {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-top: 70px;
+  margin-top: -20px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  /* background: linear-gradient(90deg, rgba(13, 11, 18, 0.92) 0%, rgba(13, 11, 18, 0.6) 50%, rgba(13, 11, 18, 0.3) 100%), linear-gradient(0deg, rgba(13, 11, 18, 0.95) 0%, transparent 50%); */
+}
+
+.hero-control {
+  width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+}
+
+.hero-content .eyeborw {
+  display: inline-block;
+  border-radius: 20px;
+  border: 1px solid rgb(var(--border));
+  margin-bottom: 20px;
+  color: rgb(var(--color-primary));
+  padding: 8px 16px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: rgb(var(--bg-surface) / .8);
+  backdrop-filter: blur(24px);
+}
+
+.hero-content h1 {
+  color: rgb(var(--color-text));
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6vw, 4.45rem);
+  /* text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5); */
+  margin-bottom: 20px;
+}
+
+.hero-content h1 .hero-text {
+  background: var(--grad-primary);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  color: rgb(var(--color-muted));
+  margin-bottom: 36px;
+  max-width: 480px;
+}
+
+.hero-content .hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 24rem;
+  height: 24rem;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.g1 {
+  background-color: rgb(var(--color-secondary) / 0.2);
+  top: 10%;
+  left: -10%;
+}
+
+.g2 {
+  bottom: 20%;
+  right: 10%;
+  /* background-color: rgb(var(--color-primary) / 0.2); */
+}
+
+.scroll-elem {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  color: rgb(var(--color-muted));
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.scroll-elem .line-scroll {
+  width: 1px;
+  height: 2rem;
+  background: linear-gradient(to bottom, rgb(96 165 250 /1), transparent);
+
+}
+
+/* ==========================================================
+   شبکه کارت‌ها
+   ========================================================== */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* ==========================================================
+   کارت خدمت
+   ========================================================== */
+.service-card {
+  --card-rgb: rgb(var(--color-primary));
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 245px;
+  border: 1px solid rgb(var(--card-rgb) / 0.55);
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg, rgb(var(--card-rgb) / 0.16) 0%, rgb(8 10 35 / 0.85) 70%);
+  box-shadow:
+    0 0 28px rgb(var(--card-rgb) / 0.14),
+    inset 0 0 30px rgb(var(--card-rgb) / 0.06);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  overflow: hidden;
+}
+
+.service-card:hover {
+  border-color: rgb(var(--card-rgb) / 0.95);
+  box-shadow:
+    0 12px 40px rgb(var(--card-rgb) / 0.30),
+    inset 0 0 30px rgb(var(--card-rgb) / 0.10);
+}
+
+.service-card--blue {
+  --card-rgb: var(--color-primary);
+}
+
+.service-card--purple {
+  --card-rgb: var(--color-secondary);
+}
+
+/* ----- بخش متن کارت ----- */
+.service-card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 56%;
+  text-align: start;
+  padding: 24px 24px 24px 0;
+}
+
+.service-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+  border: 1px solid rgb(var(--card-rgb) / 0.7);
+  border-radius: 10px;
+  background: rgb(var(--card-rgb) / 0.1);
+  color: rgb(var(--card-rgb));
+  font-size: 18px;
+}
+
+.service-card-icon i {
+  line-height: 0;
+}
+
+.service-card-title {
+  margin: 0 0 12px;
+  color: var(--color-white);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.service-card-text {
+  margin: 0;
+  color: rgb(var(--color-muted));
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* ----- دکمه فلش پایین کارت ----- */
+.service-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-top: auto;
+  border-radius: 10px;
+  padding: 0 20px;
+  background: linear-gradient(135deg, rgb(var(--card-rgb)), rgb(var(--color-secondary)));
+  color: var(--color-white);
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 0 0 14px rgb(var(--card-rgb) / 0.5);
+  transition: transform 0.3s ease;
+}
+
+.service-card-link i {
+  line-height: 0;
+}
+
+.service-card-link:hover {
+  transform: scale(1.15);
+}
+
+/* ----- بخش تصویر کارت ----- */
+.service-card-image {
+  position: relative;
+  inset-inline-end: 0;
+  width: 46%;
+  overflow: hidden;
+}
+
+.service-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+ transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); 
+}
+
+.service-card:hover .service-card-image img {
+  transform: scale(1.06);
+}
+/*
+.bg-section{
+  background-image: url('/public/images/Neon\ Crystal\ Ribbons\ on\ Transparent\ Navy.png');
+   background-size: 100% 100%; 
+  background-repeat: no-repeat;
+} 
+*/
+.all-products {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* ==============================
+   Order Process
+============================== */
+
+.order-process {
+  overflow: hidden;
+}
+
+/* Process Steps */
+.order-process .order-process-steps {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  direction: rtl;
+  gap: 12px;
+  position: relative;
+  padding: 10px 0;
+}
+
+/* Individual Step */
+.order-process .process-step {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+/* Circular Icon */
+.order-process .process-step-icon {
+  width: 130px;
+  height: 130px;
+}
+
+.order-process .process-step-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.order-process .process-step:hover .process-step-icon img {
+  transform: translateY(-10px);
+}
+
+/* Step Title */
+.order-process .process-step-title {
+  margin: 14px 0 8px;
+  color: rgb(var(--color-text));
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.9;
+}
+
+/* Step Description */
+.order-process .process-step-description {
+  max-width: 190px;
+  margin: 0;
+  color: rgb(var(--color-muted));
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+/* Connecting Arrows */
+.order-process .process-step-arrow {
+  flex: 0 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 55px;
+  text-shadow: 10px 0px 0px #1536a9;
+  color: rgb(var(--color-primary));
+  font-size: 17px;
+  filter: drop-shadow(0 0 5px rgb(var(--color-primary) / 35%));
+}
+
+/* ==============================
+   WHY LAYERLAB SECTION
+============================== */
+.why-layerlab {
+  overflow: hidden;
+}
+
+/* Main Content */
+.why-layerlab .why-layerlab__content {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr;
+  grid-template-rows: 210px 210px;
+  grid-template-areas:
+    "engineering visual customization"
+    "delivery visual preorder";
+  gap: 42px 35px;
+  align-items: center;
+}
+
+/* Feature Cards */
+.why-layerlab .why-layerlab__card {
+  direction: rtl;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 100%;
+  padding: 25px 22px;
+  border: 1px solid rgb(var(--color-primary) / 0.28);
+  border-radius: 27px;
+  background: linear-gradient(135deg,
+      rgb(var(--color-primary) / 0.09),
+      rgb(10 13 35 / 0.55) 55%,
+      rgb(var(--color-secondary) / 0.07));
+  box-shadow:
+    inset 0 0 25px rgb(var(--color-primary) / 0.025),
+    0 10px 35px rgb(0 0 0 / 0.12);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.why-layerlab .why-layerlab__card:hover {
+  border-color: rgb(var(--color-secondary) / 0.65);
+  box-shadow:
+    0 0 25px rgb(var(--color-primary) / 0.1),
+    0 0 35px rgb(var(--color-secondary) / 0.09),
+    0 15px 40px rgb(0 0 0 / 0.2);
+}
+
+/* Card Positions */
+.why-layerlab .why-layerlab__card--engineering {
+  grid-area: engineering;
+}
+
+.why-layerlab .why-layerlab__card--customization {
+  grid-area: customization;
+}
+
+.why-layerlab .why-layerlab__card--delivery {
+  grid-area: delivery;
+}
+
+.why-layerlab .why-layerlab__card--preorder {
+  grid-area: preorder;
+}
+
+/* Card Icons */
+.why-layerlab .why-layerlab__icon {
+  flex: 0 0 105px;
+  width: 105px;
+  height: 115px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.why-layerlab .why-layerlab__icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px rgb(var(--color-primary) / 0.2));
+  transition: transform 0.35s ease;
+}
+
+.why-layerlab .why-layerlab__card:hover .why-layerlab__icon img {
+  transform: scale(1.09);
+}
+
+/* Card Text */
+.why-layerlab .why-layerlab__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.why-layerlab .why-layerlab__line {
+  display: block;
+  width: 32px;
+  height: 2px;
+  margin-bottom: 18px;
+  background: linear-gradient(90deg,
+      rgb(var(--color-primary)),
+      rgb(var(--color-secondary)));
+  border-radius: 5px;
+}
+
+.why-layerlab .why-layerlab__info h3 {
+  color: rgb(var(--color-text));
+  font-size: 18px;
+  font-weight: 750;
+  margin: 0 0 16px;
+  line-height: 1.7;
+}
+
+.why-layerlab .why-layerlab__info p {
+  color: rgb(var(--color-muted));
+  font-size: 14px;
+  line-height: 2;
+  margin: 0;
+}
+
+/* Central 3D Visual */
+.why-layerlab .why-layerlab__visual {
+  grid-area: visual;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.why-layerlab .why-layerlab__visual img {
+  display: block;
+  width: 100%;
+  max-width: 370px;
+  height: auto;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 25px rgb(var(--color-primary) / 0.13)) drop-shadow(0 0 35px rgb(var(--color-secondary) / 0.1));
+}
+
+/* Bottom Divider */
+.why-layerlab .why-layerlab__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 38px;
+  margin: 85px auto 0;
+  max-width: 850px;
+}
+
+.why-layerlab .why-layerlab__divider>span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(var(--color-primary) / 0.7));
+}
+
+.why-layerlab .why-layerlab__divider>span:last-child {
+  background: linear-gradient(90deg, rgb(var(--color-primary) / 0.7), transparent);
+}
+
+.why-layerlab .why-layerlab__divider-logo {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 10px rgb(var(--color-secondary) / 0.3));
+}
+
+.why-layerlab .why-layerlab__divider-logo svg {
+  width: 100%;
+  height: 100%;
+}

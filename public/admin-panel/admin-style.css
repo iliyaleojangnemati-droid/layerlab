@@ -1,0 +1,1327 @@
+body{
+
+}
+
+.ll-admin {
+    --a-panel: rgb(8 13 39/.88);
+    --a-line: rgb(var(--border)/.85);
+    --a-muted: rgb(var(--color-muted));
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1570px;
+    direction: rtl;
+    overflow: hidden;
+    background: var(--bg-body);
+    color: rgb(var(--color-text));
+}
+
+i {
+    line-height: 0;
+}
+
+.ll-admin input,
+.ll-admin select,
+.ll-admin textarea {
+    font: inherit
+}
+
+.ll-admin__background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url('/public/images/cms-img/Neon\ Crystal\ Sci-Fi\ Interface\ Background.png');
+    background-size: 100% 100%;
+    opacity: .65;
+}
+
+.ll-admin-sidebar {
+    position: relative;
+    z-index: 4;
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 100vh;
+    padding: 24px 15px;
+    background: rgb(8 11 35);
+    border-left: 1px solid rgb(var(--color-primary)/.24);
+    box-shadow: -16px 0 55px #0003
+}
+
+.ll-admin-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    color: #f2f5ff;
+    font-size: 18px;
+    font-weight: 800
+}
+
+.ll-admin-brand__mark {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--grad-primary);
+    box-shadow: 0 0 22px rgb(var(--color-secondary)/.4);
+    color: white
+}
+
+.ll-admin-brand small {
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: #9fb4e8;
+    border: 1px solid #53659b66;
+    border-radius: 5px;
+    padding: 3px 5px
+}
+
+.ll-admin-sidebar__label {
+    margin: 35px 12px 12px;
+    color: #63749f;
+    font-size: 10px;
+    font-weight: 700
+}
+
+.ll-admin-sidebar__label--spaced {
+    margin-top: 25px
+}
+
+.ll-admin-nav {
+    display: grid;
+    gap: 8px
+}
+
+.ll-admin-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    min-height: 45px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    color: #c4cee9;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s
+}
+
+.ll-admin-nav__link i {
+    width: 19px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.ll-admin-nav__link b {
+    margin-right: auto;
+    min-width: 19px;
+    padding: 4px 7px;
+    border-radius: 20px;
+    background: #ffffff17;
+    color: #dceaff;
+    font-size: 13px;
+    text-align: center;
+}
+
+.ll-admin-nav__link b.is-alert {
+    background: #a855f72b;
+    color: #d8aaff
+}
+
+.ll-admin-nav__link:hover {
+    background: rgb(var(--color-primary)/.08);
+    border-color: rgb(var(--color-primary)/.2);
+    color: white
+}
+
+.ll-admin-nav__link.is-active {
+    border: none;
+    background: linear-gradient(100deg, rgb(var(--color-primary)/.9), rgb(91 33 220/.92));
+    box-shadow: 0 8px 28px #2563eb38;
+    color: white
+}
+
+.ll-admin-nav__link.is-active i {
+    color: white
+}
+
+.ll-admin-sidebar__bottom {
+    position: absolute;
+    right: 18px;
+    bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #8795b8;
+    font-size: 10px
+}
+
+.ll-admin-online {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #20d99a;
+    box-shadow: 0 0 12px #20d99a
+}
+
+.ll-admin-main {
+    grid-column: 2;
+    min-width: 0;
+    padding: 24px clamp(18px, 3vw, 46px) 48px;
+}
+
+.ll-admin-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: row-reverse;
+    gap: 20px;
+    min-height: 48px;
+    margin-bottom: 25px
+}
+
+.ll-admin-topbar__tools,
+.ll-admin-topbar__search {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.ll-admin-icon-btn,
+.ll-admin-avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #cbd5f4;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 0;
+}
+
+.ll-admin-icon-btn:hover {
+    background: #ffffff12;
+    color: white
+}
+
+.ll-admin-avatar {
+    border: 1px solid rgb(var(--color-primary)/.5);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #263c78, #181b4b);
+    color: white;
+    font-size: 16px;
+    font-weight: 700
+}
+
+.ll-admin-notification-dot {
+    position: absolute;
+    top: 7px;
+    left: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #e879f9;
+    box-shadow: 0 0 8px #e879f9;
+}
+
+.ll-admin-menu-toggle {
+    display: none
+}
+
+.ll-admin-search,
+.ll-admin-field-search {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: min(390px, 36vw);
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid rgb(255 255 255 / .08);
+    border-radius: 11px;
+    color: var(--a-muted);
+    background: rgb(255 255 255 / .045);
+}
+
+.ll-admin-search {
+    width: min(430px, 42vw)
+}
+
+.ll-admin-search input,
+.ll-admin-field-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 12px;
+}
+
+.ll-admin-search input::placeholder,
+.ll-admin-field-search input::placeholder {
+    color: #8e9abb;
+}
+
+.ll-admin-search kbd {
+    flex: 0 0 auto;
+    padding: 3px 5px;
+    border: 1px solid #ffffff20;
+    border-radius: 5px;
+    color: #8390b4;
+    font-size: 9px
+}
+
+.ll-admin-date {
+    color: #8d9abd;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.ll-admin-content {
+    display: grid;
+    gap: 21px;
+    max-width: 1550px;
+    margin: auto
+}
+
+.ll-admin-page {
+    display: none;
+    gap: 21px
+}
+
+.ll-admin-page.is-active {
+    display: grid
+}
+
+.ll-admin-panel {
+    border: 1px solid var(--a-line);
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgb(10 16 49/.93), rgb(7 12 36/.9));
+    box-shadow: inset 0 1px #ffffff08, 0 0 28px rgb(var(--color-primary)/.09)
+}
+
+.ll-admin-welcome {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.7fr 1fr;
+    align-items: center;
+    min-height: 205px;
+    padding: 27px 30px;
+    overflow: hidden;
+    border-color: rgb(var(--color-secondary)/.48);
+    background: radial-gradient(ellipse at 68% 50%, rgb(36 69 180/.2), transparent 45%), linear-gradient(110deg, #0a0e36f2, #0c0c35ed);
+    background-image: url('/public/images/order-img/Neon\ Crystal\ Wave\ Background.png');
+    background-size: 105% 470%;
+    background-repeat: no-repeat;
+    background-position: 0px -170px;
+}
+
+.ll-admin-welcome:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 45%, rgb(var(--color-secondary)/.08), transparent 76%)
+}
+
+.ll-admin-welcome__copy {
+    position: relative;
+    z-index: 1;
+    padding: 20px 0;
+}
+
+.ll-admin-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: #68b1ff;
+    font-size: 12px;
+    font-weight: 700
+}
+
+.ll-admin-welcome h1,
+.ll-admin-page-head h1 {
+    margin: 0 0 10px;
+    font-size: clamp(22px, 2.1vw, 30px);
+    line-height: 1.35;
+}
+
+.ll-admin-welcome p,
+.ll-admin-page-head p {
+    margin: 0px 0 19px 10px;
+    color: #aab7da;
+    font-size: 15px;
+    line-height: 2;
+}
+
+.ll-admin-btn--danger {
+    border-color: #ef444444;
+    background: #ef44441a;
+    color: #ff9caa
+}
+
+.ll-admin-btn--small {
+    min-height: 29px;
+    padding: 5px 9px;
+    font-size: 9px
+}
+
+.ll-admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px
+}
+
+.ll-admin-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 105px;
+    padding: 16px;
+    overflow: hidden
+}
+
+.ll-admin-stat__icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgb(var(--color-primary)/.25);
+    border-radius: 13px;
+    background: rgb(var(--color-primary)/.1);
+    color: #59aaff;
+    font-size: 21px
+}
+
+.ll-admin-stat__icon.purple {
+    border-color: rgb(var(--color-secondary)/.25);
+    background: rgb(var(--color-secondary)/.1);
+    color: #b77aff
+}
+
+.ll-admin-stat div {
+    display: grid;
+    gap: 4px;
+    min-width: 0
+}
+
+.ll-admin-stat small {
+    color: #aeb9d8;
+    font-size: 10px
+}
+
+.ll-admin-stat strong {
+    font-size: 17px;
+    white-space: nowrap
+}
+
+.ll-admin-stat em {
+    color: #9ca9c9;
+    font-size: 9px;
+    font-style: normal
+}
+
+.ll-admin-stat b {
+    font-size: 9px;
+    font-weight: 500
+}
+
+.positive {
+    color: #20d99a
+}
+
+.attention {
+    color: #d6a2ff
+}
+
+.ll-admin-dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(280px, .8fr);
+    gap: 18px
+}
+
+.ll-admin-dashboard-grid--bottom {
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, .85fr)
+}
+
+.ll-admin-chart-panel,
+.ll-admin-pending,
+.ll-admin-table-panel,
+.ll-admin-quick,
+.ll-admin-list-panel {
+    padding: 20px
+}
+
+.ll-admin-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.ll-admin-section-head h2 {
+    margin: 0;
+    font-size: 16px
+}
+
+.ll-admin-section-head .ll-admin-eyebrow {
+    display: block;
+    margin: 0 0 3px
+}
+
+.ll-admin-select {
+    min-height: 36px;
+    padding: 7px 11px;
+    border: 1px solid var(--a-line);
+    border-radius: 9px;
+    outline: 0;
+    background: #101a40;
+    color: #cbd6f2;
+    font-size: 10px
+}
+
+.ll-admin-select option {
+    background: #101a40
+}
+
+.ll-admin-chart {
+    display: grid;
+    grid-template-columns: 35px 1fr;
+    gap: 10px;
+    height: 205px
+}
+
+.ll-admin-chart__y {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: 26px;
+    color: #7888ad;
+    font-size: 9px
+}
+
+.ll-admin-chart__plot {
+    position: relative;
+    min-width: 0
+}
+
+.ll-admin-chart__grid {
+    position: absolute;
+    inset: 0 0 26px;
+    background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(25% - 1px), #ffffff12 calc(25% - 1px), #ffffff12 25%)
+}
+
+.ll-admin-chart svg {
+    position: absolute;
+    inset: 0 0 26px;
+    width: 100%;
+    height: calc(100% - 26px);
+    overflow: visible
+}
+
+.ll-admin-chart__x {
+    position: absolute;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    color: #7888ad;
+    font-size: 9px
+}
+
+.ll-admin-pending>i {
+    color: #a78bfa;
+    font-size: 20px;
+}
+
+.ll-admin-pending-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 51px;
+    border: 0;
+    border-top: 1px solid #ffffff0d;
+    background: transparent;
+    text-align: right;
+    color: #cbd6f2;
+    font-size: 15px;
+    cursor: pointer
+}
+
+.ll-admin-pending-row b {
+    margin-right: auto;
+    color: white;
+    font-size: 13px
+}
+
+.ll-admin-pending-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: #2196ff18;
+    color: #58adff
+}
+
+.ll-admin-pending-icon.purple {
+    background: #a855f722;
+    color: #c084fc;
+    line-height: 0;
+}
+
+.ll-admin-text-btn {
+    border: 0;
+    background: none;
+    color: #48aaff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.ll-admin-table-wrap {
+    width: 100%;
+    overflow: auto
+}
+
+.ll-admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    text-align: right
+}
+
+.ll-admin-table th {
+    padding: 11px 10px;
+    border-bottom: 1px solid #ffffff18;
+    color: #7f91ba;
+    font-size: 15px;
+    font-weight: 600
+}
+
+.ll-admin-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #ffffff0c;
+    color: #cbd6f2;
+    font-size: 14px;
+}
+
+.ll-admin-table tbody tr:hover {
+    background: #ffffff05
+}
+
+.ll-admin-table td strong {
+    color: #eef3ff;
+    font-size: 12px;
+}
+
+.ll-admin-table .muted {
+    display: block;
+    margin-top: 3px;
+    color: #8190b3;
+    font-size: 9px
+}
+
+.ll-admin-table-actions {
+    display: flex;
+    gap: 5px
+}
+
+.ll-admin-mini-btn {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--a-line);
+    border-radius: 7px;
+    background: #ffffff08;
+    color: #9fcaff;
+    cursor: pointer
+}
+
+.ll-admin-mini-btn:hover {
+    border-color: rgb(var(--color-primary)/.5)
+}
+
+.ll-admin-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.ll-admin-status--green {
+    background: #10b98120;
+    color: #34d399
+}
+
+.ll-admin-status--blue {
+    background: #2563eb24;
+    color: #75baff
+}
+
+.ll-admin-status--purple {
+    background: #9333ea24;
+    color: #d19aff
+}
+
+.ll-admin-status--yellow {
+    background: #f59e0b20;
+    color: #fbbf24
+}
+
+.ll-admin-status--red {
+    background: #ef444420;
+    color: #fb8793
+}
+
+.ll-admin-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px
+}
+
+.ll-admin-quick-grid button {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    min-height: 78px;
+    padding: 10px;
+    border: 1px solid rgb(var(--color-secondary)/.2);
+    border-radius: 11px;
+    background: linear-gradient(145deg, rgb(var(--color-primary)/.07), rgb(var(--color-secondary)/.07));
+    color: #dce5ff;
+    font-size: 10px;
+    cursor: pointer
+}
+
+.ll-admin-quick-grid i {
+    color: #69b5ff;
+    font-size: 21px
+}
+
+.ll-admin-quick-grid button:hover {
+    border-color: rgb(var(--color-primary)/.6)
+}
+
+.ll-admin-page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px
+}
+
+.ll-admin-page-head h1 {
+    margin-bottom: 4px
+}
+
+.ll-admin-page-head p {
+    margin: 0
+}
+
+.ll-admin-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px
+}
+
+.ll-admin-field-search {
+    width: min(330px, 100%);
+    height: 36px
+}
+
+.ll-admin-category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px
+}
+
+.ll-admin-category-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 18px;
+    border: 1px solid var(--a-line);
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0d1639ed, #090f2be8)
+}
+
+.ll-admin-category-card__icon {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: #2196ff19;
+    color: #62b4ff;
+    font-size: 21px
+}
+
+.ll-admin-category-card strong {
+    display: block;
+    font-size: 12px
+}
+
+.ll-admin-category-card small {
+    color: #8796b8;
+    font-size: 9px
+}
+
+.ll-admin-category-card__actions {
+    display: flex;
+    gap: 5px;
+    margin-right: auto
+}
+
+.ll-admin-ticket-layout {
+    display: grid;
+    grid-template-columns: minmax(270px, .75fr) minmax(0, 1.5fr);
+    gap: 15px;
+    min-height: 480px
+}
+
+.ll-admin-ticket-list {
+    padding: 10px
+}
+
+.ll-admin-ticket-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 13px 10px;
+    border: 0;
+    border-bottom: 1px solid #ffffff0e;
+    background: transparent;
+    text-align: right;
+    cursor: pointer
+}
+
+.ll-admin-ticket-item.is-active {
+    border-radius: 9px;
+    background: #2196ff17
+}
+
+.ll-admin-ticket-item__avatar {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #214b8a, #57328a);
+    font-size: 16px;
+    color: #ffff;
+}
+
+.ll-admin-ticket-item__copy {
+    display: grid;
+    gap: 4px;
+    min-width: 0
+}
+
+.ll-admin-ticket-item__copy strong {
+    font-size: 13px;
+    color: #fff;
+}
+
+.ll-admin-ticket-item__copy small {
+    color: #8594b8;
+    font-size: 13px
+}
+
+.ll-admin-ticket-detail {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 18px
+}
+
+.ll-admin-ticket-head {
+    padding-bottom: 13px;
+    border-bottom: 1px solid #ffffff12
+}
+
+.ll-admin-ticket-head strong {
+    font-size: 17px
+}
+
+.ll-admin-ticket-head small {
+    display: block;
+    margin-top: 5px;
+    color: #8998bb;
+    font-size: 14px
+}
+
+.ll-admin-messages {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    flex: 1;
+    padding: 18px 0
+}
+
+.ll-admin-message {
+    max-width: 80%;
+    padding: 11px 13px;
+    border: 1px solid #ffffff12;
+    border-radius: 12px;
+    background: #ffffff08;
+    color: #dce5ff;
+    font-size: 14px;
+    line-height: 1.9
+}
+
+.ll-admin-message small {
+    display: block;
+    margin-top: 5px;
+    color: #7e90b7;
+    font-size: 11px
+}
+
+.ll-admin-message.is-admin {
+    margin-right: auto;
+    border-color: #2196ff35;
+    background: #2196ff13
+}
+
+.ll-admin-reply {
+    display: flex;
+    gap: 8px
+}
+
+.ll-admin-reply textarea {
+    flex: 1;
+    min-height: 42px;
+    resize: vertical;
+    padding: 10px;
+    border: 1px solid var(--a-line);
+    border-radius: 9px;
+    outline: 0;
+    background: #101a40;
+    color: white;
+    font-size: 10px
+}
+
+.ll-admin-empty {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 9px;
+    flex: 1;
+    min-height: 230px;
+    color: #8998bb;
+    text-align: center
+}
+
+.ll-admin-empty i {
+    font-size: 35px;
+    color: #659fff
+}
+
+.ll-admin-empty strong {
+    color: #e7edff;
+    font-size: 13px
+}
+
+.ll-admin-empty span {
+    font-size: 10px
+}
+
+.ll-admin-report-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+    color: #9eb0d4
+}
+
+.ll-admin-report-note>i {
+    color: #5eb1ff;
+    font-size: 20px
+}
+
+.ll-admin-report-note strong {
+    color: #e8efff;
+    font-size: 12px
+}
+
+.ll-admin-report-note p {
+    margin: 5px 0 0;
+    font-size: 10px;
+    line-height: 2
+}
+
+.ll-admin-settings {
+    padding: 22px
+}
+
+.ll-admin-settings form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px
+}
+
+.ll-admin-settings label,
+.ll-admin-dialog label {
+    display: grid;
+    gap: 7px;
+    color: #bdc9e8;
+    font-size: 10px
+}
+
+.ll-admin-settings input,
+.ll-admin-settings select,
+.ll-admin-settings textarea,
+.ll-admin-dialog input,
+.ll-admin-dialog select,
+.ll-admin-dialog textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--a-line);
+    border-radius: 9px;
+    outline: 0;
+    background: #101a40;
+    color: #f1f5ff;
+    font-size: 11px
+}
+
+.ll-admin-settings input:focus,
+.ll-admin-settings select:focus,
+.ll-admin-settings textarea:focus,
+.ll-admin-dialog input:focus,
+.ll-admin-dialog select:focus,
+.ll-admin-dialog textarea:focus {
+    border-color: rgb(var(--color-primary)/.8);
+    box-shadow: 0 0 0 3px rgb(var(--color-primary)/.1)
+}
+
+.ll-admin-settings .full {
+    grid-column: 1/-1
+}
+
+.ll-admin-toast-region {
+    position: fixed;
+    z-index: 20;
+    left: 20px;
+    bottom: 20px;
+    display: grid;
+    gap: 8px
+}
+
+.ll-admin-toast {
+    padding: 12px 15px;
+    border: 1px solid rgb(var(--color-primary)/.35);
+    border-radius: 10px;
+    background: #101a43;
+    color: #eaf1ff;
+    box-shadow: 0 12px 35px #0006;
+    font-size: 10px;
+    animation: llAdminToast .2s ease
+}
+
+.ll-admin-toast i {
+    margin-left: 7px;
+    color: #38d9a2
+}
+
+@keyframes llAdminToast {
+    from {
+        opacity: 0;
+        transform: translateY(7px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+.ll-admin-dialog {
+    width: min(620px, calc(100vw - 28px));
+    max-height: 90vh;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid rgb(var(--color-primary)/.35);
+    border-radius: 17px;
+    background: #0b1233;
+    color: #edf2ff;
+    box-shadow: 0 25px 90px #0009;
+    position: fixed;
+    top: 50%;
+    right: 50%;
+    transform: translate(50%, -50%);
+}
+
+.ll-admin-dialog::backdrop {
+    background: #01030fc9;
+    backdrop-filter: blur(6px)
+}
+
+.ll-admin-dialog__form {
+    position: relative;
+    display: grid;
+    gap: 16px;
+    padding: 26px
+}
+
+.ll-admin-dialog__close {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--a-line);
+    border-radius: 8px;
+    background: transparent;
+    color: #bdc9e8;
+    cursor: pointer
+}
+
+.ll-admin-dialog__form h2 {
+    margin: 0 35px 4px 0;
+    font-size: 18px
+}
+
+.ll-admin-dialog__form p {
+    margin: 0;
+    color: #95a5ca;
+    font-size: 10px;
+    line-height: 1.9
+}
+
+.ll-admin-dialog__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px
+}
+
+.ll-admin-dialog__grid .full {
+    grid-column: 1/-1
+}
+
+.ll-admin-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 5px
+}
+
+.ll-admin-overlay {
+    display: none
+}
+
+@media(max-width:1100px) {
+    .ll-admin {
+        grid-template-columns: minmax(0, 1fr) 790px;
+    }
+
+    .ll-admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    .ll-admin-dashboard-grid,
+    .ll-admin-dashboard-grid--bottom {
+        grid-template-columns: 1fr
+    }
+
+    .ll-admin-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+}
+
+@media(max-width:760px) {
+    .ll-admin {
+        display: block
+    }
+
+    .ll-admin-sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(285px, 86vw);
+        height: 100dvh;
+        min-height: 0;
+        transform: translateX(105%);
+        transition: transform .25s ease
+    }
+
+    .ll-admin-sidebar.is-open {
+        transform: translateX(0)
+    }
+
+    .ll-admin-overlay.is-visible {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 3;
+        background: #020617a8;
+        backdrop-filter: blur(3px)
+    }
+
+    .ll-admin-main {
+        padding: 14px 13px 30px
+    }
+
+    .ll-admin-menu-toggle {
+        display: grid
+    }
+
+    .ll-admin-topbar {
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px
+    }
+
+    .ll-admin-topbar__tools {
+        order: 1
+    }
+
+    .ll-admin-topbar__search {
+        order: 2;
+        flex: 1 1 100%
+    }
+
+    .ll-admin-search {
+        width: 100%
+    }
+
+    .ll-admin-date {
+        display: none
+    }
+
+    .ll-admin-welcome {
+        grid-template-columns: 1fr;
+        padding: 22px
+    }
+
+    .ll-admin-welcome__visual {
+        display: none
+    }
+
+    .ll-admin-page-head {
+        align-items: flex-start;
+        flex-direction: column
+    }
+
+    .ll-admin-ticket-layout {
+        grid-template-columns: 1fr
+    }
+
+    .ll-admin-ticket-list {
+        max-height: 240px;
+        overflow: auto
+    }
+}
+
+@media(max-width:520px) {
+    .ll-admin-stats {
+        gap: 8px
+    }
+
+    .ll-admin-stat {
+        min-height: 85px;
+        padding: 10px;
+        gap: 8px
+    }
+
+    .ll-admin-stat__icon {
+        width: 34px;
+        height: 34px;
+        font-size: 17px
+    }
+
+    .ll-admin-stat small {
+        font-size: 8px
+    }
+
+    .ll-admin-stat strong {
+        font-size: 13px
+    }
+
+    .ll-admin-stat b {
+        font-size: 8px
+    }
+
+    .ll-admin-category-grid {
+        grid-template-columns: 1fr
+    }
+
+    .ll-admin-toolbar {
+        align-items: stretch
+    }
+
+    .ll-admin-field-search {
+        width: 100%
+    }
+
+    .ll-admin-toolbar .ll-admin-select {
+        flex: 1;
+        min-width: 0
+    }
+
+    .ll-admin-chart-panel,
+    .ll-admin-pending,
+    .ll-admin-table-panel,
+    .ll-admin-quick,
+    .ll-admin-list-panel {
+        padding: 14px
+    }
+
+    .ll-admin-welcome h1 {
+        font-size: 21px
+    }
+
+    .ll-admin-welcome p {
+        font-size: 10px
+    }
+
+    .ll-admin-settings {
+        padding: 14px
+    }
+
+    .ll-admin-settings form,
+    .ll-admin-dialog__grid {
+        grid-template-columns: 1fr
+    }
+
+    .ll-admin-dialog__grid .full {
+        grid-column: auto
+    }
+
+    .ll-admin-dialog__form {
+        padding: 23px 17px
+    }
+
+    .ll-admin-page-head h1 {
+        font-size: 21px
+    }
+
+    .ll-admin-dialog {
+        transform: translate(-5%, -50%);
+        width: 100vw;
+        height: 100vh;
+    }
+}

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="public/style/bootstrap-icons.css">
+  <link rel="stylesheet" href="public/css/base.css">
+    <link rel="stylesheet" href="public/css/page-loader.css">
+    <link rel="stylesheet" href="public/css/global-toast.css">
+  <link rel="stylesheet" href="public/css/index-style.css">
+</head>
+
+<body>
+    <div id="llPageLoader" role="status" aria-label="در حال بارگذاری LayerLab">
+      <div class="ll-loader-content">
+        <div class="ll-loader-mark"><i class="bi bi-boxes"></i></div>
+        <div class="ll-loader-name">LAYER<span>LAB</span></div>
+        <div class="ll-loader-caption">در حال آماده‌سازی تجربه شما</div>
+        <div class="ll-loader-track"><span></span></div>
+      </div>
+    </div>
+
+  <header class="header-sticky" id="headerSite"></header>
+
+  <search class="hero">
+    <div class="hero-bg">
+      <img src="public/images/Neon_CNC_Component_HUD_Banner_final_v6.png" alt="">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-glow g1"></div>
+    <div class="hero-glow g2"></div>
+    <div class="scroll-elem">
+      <span>scroll</span>
+      <div class="line-scroll"></div>
+    </div>
+
+    <div class="hero-control">
+      <div class="hero-content">
+        <span class="eyeborw">طراحی / چاپ سه بعدی / خلاقیت</span>
+        <h1>ایده هات رو به دنیای<br><span class="hero-text">سه بعدی</span> بیار</h1>
+        <p>در LayerLab، ایده‌های شما به واقعیت تبدیل می‌شن؛ از چاپ سه‌بعدی محصولات اختصاصی تا ماشین‌کاری CNC قطعات
+          پلاستیکی، متناسب با نیاز شما.</p>
+        <div class="hero-actions">
+          <a href="order.html" class="btn btn-primary btn-lg">شروع سفارش سفارشی<i class="bi bi-arrow-left"></i></a>
+          <a href="shop.html" class="btn btn-ghost btn-lg">مشاهده فروشگاه</a>
+        </div>
+      </div>
+    </div>
+  </search>
+
+  <section class="section services-section" id="services-section">
+    <div class="container">
+
+      <!-- ===== سرتیتر بخش ===== -->
+      <div class="services-header">
+        <div class="services-badge-row">
+          <span class="services-badge-line"></span>
+          <span class="services-badge">LayerLab</span>
+          <span class="services-badge-line"></span>
+        </div>
+
+        <h2 class="services-title">
+          خدمات <span class="services-title-highlight">صنعتی ما</span>
+        </h2>
+
+        <p class="services-description">
+          با ترکیب طراحی صنعتی، چاپ سه‌بعدی، ماشین‌کاری CNC و سایر خدمات مهندسی،
+          <br>
+          راه‌حل‌های دقیق و قابل اعتماد برای پروژه‌های شما ارائه می‌دهیم.
+        </p>
+      </div>
+
+      <!-- ===== کارت‌های خدمات ===== -->
+      <div class="services-grid">
+
+        <!-- ماشین‌کاری CNC -->
+        <article class="service-card service-card--blue">
+          <div class="service-card-content">
+            <span class="service-card-icon"><i class="bi bi-gear"></i></span>
+            <h3 class="service-card-title">ماشین‌کاری CNC</h3>
+            <p class="service-card-text">
+              ماشین‌کاری قطعات پلاستیکی و فلزی با دقت بالا و تلرانس‌های دقیق.
+            </p>
+            <a href="order.html?service=cnc" class="service-card-link" aria-label="ماشین‌کاری CNC">
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+          <div class="service-card-image">
+            <img src="public/images/servises-imgs/03-cnc-machining.png" alt="ماشین‌کاری CNC">
+          </div>
+        </article>
+
+        <!-- چاپ سه‌بعدی -->
+        <article class="service-card service-card--purple">
+          <div class="service-card-content">
+            <span class="service-card-icon"><i class="bi bi-box"></i></span>
+            <h3 class="service-card-title">چاپ سه‌بعدی</h3>
+            <p class="service-card-text">
+              تولید نمونه‌های اولیه و قطعات نهایی با دقت بالا و کیفیت حرفه‌ای.
+            </p>
+            <a href="order.html?service=3d-print" class="service-card-link" aria-label="چاپ سه‌بعدی">
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+          <div class="service-card-image">
+            <img src="public/images/servises-imgs/02-3d-printing.png" alt="چاپ سه‌بعدی">
+          </div>
+        </article>
+
+        <!-- طراحی قطعات صنعتی -->
+        <article class="service-card service-card--blue">
+          <div class="service-card-content">
+            <span class="service-card-icon"><i class="bi bi-pencil"></i></span>
+            <h3 class="service-card-title">طراحی قطعات صنعتی</h3>
+            <p class="service-card-text">
+              تبدیل ایده به نقشه‌های دقیق و قابل تولید با نرم‌افزارهای حرفه‌ای طراحی.
+            </p>
+            <a href="order.html?service=industrial-design" class="service-card-link" aria-label="طراحی قطعات صنعتی">
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+          <div class="service-card-image">
+            <img src="public/images/servises-imgs/01-industrial-part-design.png"
+              alt="طراحی قطعات صنعتی">
+          </div>
+        </article>
+
+        <!-- مهندسی معکوس -->
+        <article class="service-card service-card--purple">
+          <div class="service-card-content">
+            <span class="service-card-icon"><i class="bi bi-bullseye"></i></span>
+            <h3 class="service-card-title">مهندسی معکوس</h3>
+            <p class="service-card-text">
+              بازسازی قطعات و مدل‌سازی سه‌بعدی از روی نمونه واقعی.
+            </p>
+            <a href="order.html?service=reverse" class="service-card-link" aria-label="مهندسی معکوس">
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+          <div class="service-card-image">
+            <img src="public/images/servises-imgs/06-reverse-engineering.png" alt="مهندسی معکوس">
+          </div>
+        </article>
+
+        <!-- تولید مجموعه‌های صنعتی -->
+        <article class="service-card service-card--blue">
+          <div class="service-card-content">
+            <span class="service-card-icon"><i class="bi bi-puzzle"></i></span>
+            <h3 class="service-card-title">تولید مجموعه‌های صنعتی</h3>
+            <p class="service-card-text">
+              مونتاژ و تولید کامل مجموعه‌های صنعتی از طراحی تا ساخت.
+            </p>
+            <a href="order.html?service=assembly" class="service-card-link" aria-label="تولید مجموعه‌های صنعتی">
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+          <div class="service-card-image">
+            <img src="public/images/servises-imgs/05-industrial-assembly.png" alt="تولید مجموعه‌های صنعتی">
+          </div>
+        </article>
+
+        <!-- طراحی قالب صنعتی -->
+        <article class="service-card service-card--purple">
+          <div class="service-card-content">
+            <span class="service-card-icon"><i class="bi bi-layers"></i></span>
+            <h3 class="service-card-title">طراحی قالب صنعتی</h3>
+            <p class="service-card-text">
+              طراحی و تولید قالب‌های صنعتی با کیفیت بالا و عمر طولانی.
+            </p>
+            <a href="order.html?service=mold" class="service-card-link" aria-label="طراحی و ساخت قالب صنعتی">
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+          <div class="service-card-image">
+            <img src="public/images/servises-imgs/04-industrial-mold-design.png" alt="طراحی و ساخت قالب صنعتی">
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="popular-products">
+    <div class="container">
+      <!-- ===== سرتیتر بخش ===== -->
+      <div class="services-header">
+        <div class="services-badge-row">
+          <span class="services-badge-line"></span>
+          <span class="services-badge">LayerLab</span>
+          <span class="services-badge-line"></span>
+        </div>
+
+        <h2 class="services-title">
+          اشیاء محبوب با <span class="services-title-highlight">پرینتر سه بعدی</span>
+        </h2>
+
+        <p class="services-description">
+          محصولات کاربردی و خاص با امکان شخصی سازی رنگ، نام ،ویژگی ها
+        </p>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <article class="product-item">
+          <div class="product-img">
+            <a href="product.html?id=10">
+              <img src="public/images/products/cable-organizer.png" alt="">
+            </a>
+          </div>
+          <div class="product-desc">
+            <div>
+              <a href="product.html?id=10" class="product-title">نگهدارنده کابل</a>
+            </div>
+            <div class="product-caption">مرتب سازی کابل های شما</div>
+            <div class="product-price">
+              <button class="add-basket-btn"><i class="bi bi-basket"></i></button>
+              <span class="price">420,000 تومان</span>
+            </div>
+          </div>
+        </article>
+        <article class="product-item">
+          <div class="product-img">
+            <a href="product.html?id=8">
+              <img src="public/images/products/controller-stand.png" alt="">
+            </a>
+          </div>
+          <div class="product-desc">
+            <div>
+              <a href="product.html?id=8" class="product-title">پایه دسته بازی</a>
+            </div>
+            <div class="product-caption">نگهدارنده حرفه ای دسته ها</div>
+            <div class="product-price">
+              <button class="add-basket-btn"><i class="bi bi-basket"></i></button>
+              <span class="price">750,000 تومان</span>
+            </div>
+          </div>
+        </article>
+        <article class="product-item">
+          <div class="product-img">
+            <a href="product.html?id=4">
+              <img src="public/images/products/headphone-stand.png" alt="">
+            </a>
+          </div>
+          <div class="product-desc">
+            <div>
+              <a href="product.html?id=4" class="product-title">پایه هدفون</a>
+            </div>
+            <div class="product-caption">مناسب برای میز کار و گیمینگ</div>
+            <div class="product-price">
+              <button class="add-basket-btn"><i class="bi bi-basket"></i></button>
+              <span class="price">980,000 تومان</span>
+            </div>
+          </div>
+        </article>
+        <article class="product-item">
+          <div class="product-img">
+            <a href="product.html?id=3">
+              <img src="public/images/products/Neon L-Shaped Crystal Keychain.png" alt="">
+            </a>
+          </div>
+          <div class="product-desc">
+            <div>
+              <a href="product.html?id=3" class="product-title">جاکلیدی سفارشی</a>
+            </div>
+            <div class="product-caption">با نام و طرح دلخواه</div>
+            <div class="product-price">
+              <button class="add-basket-btn"><i class="bi bi-basket"></i></button>
+              <span class="price">320,000 تومان</span>
+            </div>
+          </div>
+        </article>
+        <article class="product-item">
+          <div class="product-img">
+            <a href="product.html?id=2">
+              <img src="public/images/products/desk-organizer.png" alt="">
+            </a>
+          </div>
+          <div class="product-desc">
+            <div>
+              <a href="product.html?id=2" class="product-title">نظم‌دهنده رومیزی</a>
+            </div>
+            <div class="product-caption">ترکیبی کاربردی برای نظم دهی میزکار</div>
+            <div class="product-price">
+              <button class="add-basket-btn"><i class="bi bi-basket"></i></button>
+              <span class="price">352,000 تومان</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="all-products">
+        <a href="shop.html" class="btn btn-ghost">مشاهده همه</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section order-process" id="order-process">
+    <div class="container">
+      <!-- ===== سرتیتر بخش ===== -->
+      <div class="services-header">
+        <div class="services-badge-row">
+          <span class="services-badge-line"></span>
+          <span class="services-badge">LayerLab</span>
+          <span class="services-badge-line"></span>
+        </div>
+
+        <h2 class="services-title">
+          فرایند سفارش شما در <span class="services-title-highlight">LayerLab</span>
+        </h2>
+
+        <p class="services-description">
+          از ثبت سفارش تا تحویل نهایی، در کنار شما هستیم.
+          <br>
+          فرایند کار ما ساده، شفاف و سریع است تا تجربه‌ای مطمئن داشته باشید.
+        </p>
+      </div>
+      <!-- Process Steps -->
+      <div class="order-process-steps">
+        <!-- Step 1 -->
+        <div class="process-step">
+          <div class="process-step-icon">
+            <img src="public/images/processes/icon_1.png" alt="">
+          </div>
+
+          <h3 class="process-step-title">
+            ثبت سفارش
+          </h3>
+
+          <p class="process-step-description">
+            محصول مورد نظر خود را انتخاب
+            و سفارش خود را ثبت کنید.
+          </p>
+        </div>
+
+        <div class="process-step-arrow">
+          <i class="bi bi-chevron-left"></i>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="process-step">
+          <div class="process-step-icon">
+            <img src="public/images/processes/icon_2.png" alt="">
+          </div>
+
+          <h3 class="process-step-title">
+            بررسی و اعلام قیمت
+          </h3>
+
+          <p class="process-step-description">
+            جزئیات سفارش شما بررسی و
+            قیمت نهایی اعلام می‌شود.
+          </p>
+        </div>
+
+        <div class="process-step-arrow">
+          <i class="bi bi-chevron-left"></i>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="process-step">
+          <div class="process-step-icon">
+            <img src="public/images/processes/icon_3.png" alt="">
+          </div>
+
+          <h3 class="process-step-title">
+            تأیید قیمت و امضا
+          </h3>
+
+          <p class="process-step-description">
+            پس از تأیید قیمت، قرارداد
+            بررسی و امضا می‌شود.
+          </p>
+        </div>
+
+        <div class="process-step-arrow">
+          <i class="bi bi-chevron-left"></i>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="process-step">
+          <div class="process-step-icon">
+            <img src="public/images/processes/icon_4.png" alt="">
+          </div>
+
+          <h3 class="process-step-title">
+            پرداخت اینترنتی
+          </h3>
+
+          <p class="process-step-description">
+            هزینه سفارش را از طریق درگاه
+            پرداخت اینترنتی پرداخت کنید.
+          </p>
+        </div>
+
+        <div class="process-step-arrow">
+          <i class="bi bi-chevron-left"></i>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="process-step">
+          <div class="process-step-icon">
+            <img src="public/images/processes/icon_5.png" alt="">
+          </div>
+
+          <h3 class="process-step-title">
+            تولید و ارسال
+          </h3>
+
+          <p class="process-step-description">
+            سفارش شما تولید شده و
+            در زمان مناسب ارسال می‌شود.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section why-layerlab  bg-section" id="why-layerlab">
+    <div class="container">
+
+      <!-- ===== سرتیتر بخش ===== -->
+      <div class="services-header">
+        <div class="services-badge-row">
+          <span class="services-badge-line"></span>
+          <span class="services-badge">LayerLab</span>
+          <span class="services-badge-line"></span>
+        </div>
+        <h2 class="services-title">
+          چرا <span class="services-title-highlight">LayerLab</span> ؟
+        </h2>
+        <p class="services-description">
+          محصولات کاربردی و خاص با امکان شخصی سازی رنگ، نام ،ویژگی ها
+        </p>
+      </div>
+
+      <!-- Features -->
+      <div class="why-layerlab__content">
+
+        <!-- Engineering -->
+        <article class="why-layerlab__card why-layerlab__card--engineering">
+          <div class="why-layerlab__icon">
+            <img src="public/images/why-layerlab/12/icon-engineering.png" alt="تخصص مهندسی">
+          </div>
+
+          <div class="why-layerlab__info">
+            <span class="why-layerlab__line"></span>
+            <h3>تخصص مهندسی</h3>
+            <p>
+              با دانش فنی و تجربه مهندسی،
+              راه‌حل‌هایی دقیق و حرفه‌ای ارائه می‌دهیم.
+            </p>
+          </div>
+        </article>
+
+        <!-- Customization -->
+        <article class="why-layerlab__card why-layerlab__card--customization">
+          <div class="why-layerlab__icon">
+            <img src="public/images/why-layerlab/12/icon-customization.png" alt="شخصی‌سازی واقعی">
+          </div>
+
+          <div class="why-layerlab__info">
+            <span class="why-layerlab__line"></span>
+            <h3>شخصی‌سازی واقعی</h3>
+            <p>
+              محصولات را دقیقاً مطابق نیاز
+              و سلیقه خود سفارش دهید.
+            </p>
+          </div>
+        </article>
+
+        <!-- Central Image -->
+        <div class="why-layerlab__visual">
+          <img src="public/images/why-layerlab/12/hero-cube.png" alt="نماد سه‌بعدی LayerLab">
+        </div>
+
+        <!-- Fast Delivery -->
+        <article class="why-layerlab__card why-layerlab__card--delivery">
+          <div class="why-layerlab__icon">
+            <img src="public/images/why-layerlab/12/icon-fast-delivery.png" alt="تحویل سریع">
+          </div>
+
+          <div class="why-layerlab__info">
+            <span class="why-layerlab__line"></span>
+            <h3>تحویل سریع</h3>
+            <p>
+              سفارش‌های شما را در کوتاه‌ترین
+              زمان ممکن تحویل می‌دهیم.
+            </p>
+          </div>
+        </article>
+
+        <!-- Pre-order Production -->
+        <article class="why-layerlab__card why-layerlab__card--preorder">
+          <div class="why-layerlab__icon">
+            <img src="public/images/why-layerlab/12/icon-production.png" alt="تولید پس از سفارش">
+          </div>
+
+          <div class="why-layerlab__info">
+            <span class="why-layerlab__line"></span>
+            <h3>تولید پس از سفارش</h3>
+            <p>
+              با اطمینان خاطر، پیش از سفارش
+              نمونه و محصول خود را دریافت کنید.
+            </p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Section Divider -->
+      <div class="why-layerlab__divider">
+        <span></span>
+
+        <div class="why-layerlab__divider-logo">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 3L35 11.5V28.5L20 37L5 28.5V11.5L20 3Z" stroke="url(#why-gradient)" stroke-width="3"
+              stroke-linejoin="round" />
+            <path d="M5 11.5L20 20L35 11.5M20 20V37" stroke="url(#why-gradient)" stroke-width="3"
+              stroke-linejoin="round" />
+            <defs>
+              <linearGradient id="why-gradient" x1="5" y1="3" x2="35" y2="37" gradientUnits="userSpaceOnUse">
+                <stop stop-color="rgb(33 150 255)" />
+                <stop offset="1" stop-color="rgb(168 85 247)" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <span></span>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" style="padding-bottom: 30px;">
+    <div class="container">
+      <!-- ===== سرتیتر بخش ===== -->
+      <div class="services-header">
+        <div class="services-badge-row">
+          <span class="services-badge-line"></span>
+          <span class="services-badge">LayerLab</span>
+          <span class="services-badge-line"></span>
+        </div>
+        <h2 class="services-title">
+          آماده‌اید <span class="services-title-highlight">ایده‌تان</span> را بسازیم؟
+        </h2>
+        <p class="services-description" style="max-width: 788px">
+          هر ایده‌ای که در ذهن دارید، با بهره‌گیری از فناوری‌های پیشرفته چاپ سه‌بعدی (3D Printing) و ماشین‌کاری CNC، آن
+          را از مرحله طراحی تا تولید پیش می‌بریم. ما ایده‌های شما به محصول کاربردی ، دقیق و باکیفیت تبدیل می کنیم؛
+          محصولات متناسب با نیاز شما ساخته می‌شوند.
+        </p>
+        <a href="order.html" class="btn btn-primary btn-lg" style="display: inline-flex; margin-top: 40px;">شروع سفارش سفارشی<i
+            class="bi bi-arrow-left"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="layerlab-footer" id="footerSite"></footer>
+
+  <script src="public/js/page-loader.js"></script>
+<script src="public/js/global-toast.js"></script>
+<script src="public/js/products-data.js"></script>
+<script src="public/js/public-Script.js"></script>
+</body>
+</html>

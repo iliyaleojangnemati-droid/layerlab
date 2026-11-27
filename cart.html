@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>سبد خرید</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+		rel="stylesheet">
+	<link rel="stylesheet" href="public/style/bootstrap-icons.css">
+	<link rel="stylesheet" href="public/css/base.css">
+    <link rel="stylesheet" href="public/css/page-loader.css">
+    <link rel="stylesheet" href="public/css/global-toast.css">
+	<link rel="stylesheet" href="public/cart-page/cart-style.css">
+</head>
+
+<body>
+    <div id="llPageLoader" role="status" aria-label="در حال بارگذاری LayerLab">
+      <div class="ll-loader-content">
+        <div class="ll-loader-mark"><i class="bi bi-boxes"></i></div>
+        <div class="ll-loader-name">LAYER<span>LAB</span></div>
+        <div class="ll-loader-caption">در حال آماده‌سازی تجربه شما</div>
+        <div class="ll-loader-track"><span></span></div>
+      </div>
+    </div>
+
+	<header class="header-sticky" id="headerSite"></header>
+
+	<section class="cart-layout" dir="rtl" style="padding: calc(72px + 40px) 0 60px;">
+		<div class="container">
+			<div class="page-hero" style="padding: 0 0 32px; border: none; text-align: right; background: none;">
+				<h1 style="font-size: 2.5rem;">سبد <span>خرید</span> شما</h1>
+				<nav class="breadcrumbs" aria-label="مسیر صفحه">
+					<a href="index.html">خانه</a><i class="bi bi-chevron-left"></i>
+					<span id="breadcrumbProduct">سبد خرید</span>
+				</nav>
+			</div>
+			<div class="cart-grid">
+				<div class="cart-summary" id="cartSummary">
+					<h3>خلاصه سفارش</h3>
+					<div class="summary-row"><span>جمع جزء</span><span id="sumSubtotal">۱۶٬۳۴۰٬۰۰۰ تومان</span></div>
+					<div class="summary-row"><span>هزینه ارسال</span><span id="sumShipping">100,000 تومان</span></div>
+					<div class="summary-row total"><span>مبلغ نهایی</span><span id="sumTotal">۱۴٬۷۰۶٬۰۰۰ تومان</span></div>
+					<button class="btn btn-primary btn-sm" id="checkoutBtn" type="button">تکمیل سفارش و پرداخت <i class="bi bi-arrow-left"></i></button>
+					<a href="shop.html" class="btn btn-ghost btn-sm cart-continue-link" style="margin-top: 12px;">ادامه خرید</a>
+					<span class="war-safe"><i class="bi bi-info-circle"></i> درگاه پرداخت هنوز متصل نشده است</span>
+				</div>
+				<div class="cart-items" id="cartItems" aria-live="polite"></div>
+			</div>
+		</div>
+	</section>
+
+	<footer class="layerlab-footer" id="footerSite"></footer>
+
+	<script src="public/js/page-loader.js"></script>
+<script src="public/js/global-toast.js"></script>
+<script src="public/js/public-Script.js"></script>
+	<script src="public/js/products-data.js"></script>
+	<script src="public/cart-page/cartS.js"></script>
+</body>
+
+</html>

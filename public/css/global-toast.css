@@ -1,0 +1,11 @@
+/* Shared LayerLab toast notifications */
+#llGlobalToastRegion { position: fixed; z-index: 100000; top: 22px; left: 22px; display: grid; gap: 10px; width: min(380px, calc(100vw - 32px)); pointer-events: none; direction: rtl; }
+.ll-global-toast { display: flex; align-items: center; gap: 12px; padding: 14px 16px; color: #edf2ff; background: linear-gradient(135deg, rgba(17,21,38,.97), rgba(25,30,52,.96)); border: 1px solid rgba(74,156,255,.38); border-radius: 15px; box-shadow: 0 16px 42px rgba(0,0,0,.32), 0 0 22px rgba(33,150,255,.12); backdrop-filter: blur(16px); font: 500 13px/1.8 Vazirmatn, sans-serif; animation: ll-toast-enter .42s cubic-bezier(.2,.8,.2,1) both; }
+.ll-global-toast i { flex: 0 0 30px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 10px; color: #66b7ff; background: rgba(33,150,255,.13); font-size: 16px; }
+.ll-global-toast.is-error { border-color: rgba(255,104,125,.42); }
+.ll-global-toast.is-error i { color: #ff8497; background: rgba(255,104,125,.12); }
+.ll-global-toast.is-warning i { color: #f7c76b; background: rgba(247,199,107,.12); }
+.ll-global-toast.is-leaving { animation: ll-toast-exit .28s ease forwards; }
+@keyframes ll-toast-enter { from { opacity: 0; transform: translate3d(-24px,-8px,0) scale(.96); filter: blur(5px); } to { opacity: 1; transform: translate3d(0,0,0) scale(1); filter: blur(0); } }
+@keyframes ll-toast-exit { to { opacity: 0; transform: translate3d(-20px,-4px,0) scale(.97); } }
+@media (max-width:600px) { #llGlobalToastRegion { top: 12px; left: 12px; } }

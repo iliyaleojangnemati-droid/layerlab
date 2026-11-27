@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>order</title>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+		rel="stylesheet">
+	<link rel="stylesheet" href="public/style/bootstrap-icons.css">
+	<link rel="stylesheet" href="public/css/base.css">
+    <link rel="stylesheet" href="public/css/page-loader.css">
+    <link rel="stylesheet" href="public/css/global-toast.css">
+	<link rel="stylesheet" href="public/order-page/order-style.css">
+</head>
+
+<body>
+    <div id="llPageLoader" role="status" aria-label="در حال بارگذاری LayerLab">
+      <div class="ll-loader-content">
+        <div class="ll-loader-mark"><i class="bi bi-boxes"></i></div>
+        <div class="ll-loader-name">LAYER<span>LAB</span></div>
+        <div class="ll-loader-caption">در حال آماده‌سازی تجربه شما</div>
+        <div class="ll-loader-track"><span></span></div>
+      </div>
+    </div>
+
+	<header class="header-sticky" id="headerSite"></header>
+
+	<div class="order-page__ambient" aria-hidden="true"></div>
+	<main class="order-page container">
+		<section class="order-hero">
+			<div class="order-hero__visual" aria-hidden="true">
+				<img src="public/images/order-img/part_transparent_soft.png" alt="" class="order-asset-placeholder order-asset-placeholder--hero">
+			</div>
+			<div class="order-hero__content">
+				<h1>سفارش <span>سفارشی</span> خود را ثبت کنید</h1>
+				<p>ایده یا قطعه موردنظرتان را با کمک تخصص مهندسی و فناوری‌های تولید LayerLab به محصولی واقعی تبدیل کنید.
+				</p>
+			</div>
+		</section>
+
+		<section class="order-process" aria-label="مراحل انجام سفارش">
+			<ol class="order-steps">
+				<li class="order-step is-current"><span class="order-step__number"><i
+							class="bi bi-pencil-square"></i></span><span class="order-step__title">ثبت سفارش</span><span
+						class="order-step__hint">ارسال مشخصات و فایل</span></li>
+				<li class="order-step"><span class="order-step__number"><i class="bi bi-clipboard2-check"></i></span><span
+						class="order-step__title">بررسی و اعلام
+						قیمت</span><span class="order-step__hint">ارزیابی فنی و هزینه</span></li>
+				<li class="order-step"><span class="order-step__number"><i class="bi bi-file-earmark-check"></i></span><span
+						class="order-step__title">تأیید قیمت و
+						امضاء</span><span class="order-step__hint">تأیید شرایط سفارش</span></li>
+				<li class="order-step"><span class="order-step__number"><i class="bi bi-credit-card"></i></span><span
+						class="order-step__title">پرداخت اینترنتی</span><span class="order-step__hint">پرداخت امن
+						سفارش</span></li>
+				<li class="order-step"><span class="order-step__number"><i class="bi bi-box2-heart"></i></span><span
+						class="order-step__title">تولید و ارسال</span><span class="order-step__hint">ساخت و تحویل
+						سفارش</span></li>
+			</ol>
+		</section>
+
+		<section class="order-workspace">
+			<div class="order-side">
+				<article class="order-preview panel">
+					<div class="panel-heading">
+						<div>
+							<h2>پیش‌نمایش سفارش</h2>
+						</div><span class="order-preview__tag"><i class="bi bi-box"></i> فضای نمایش سه‌بعدی</span>
+					</div>
+					<!-- محل تصویر سه‌بعدی: /public/images/order-img/model-preview.png (فعلاً خالی) -->
+					<div class="order-preview__stage">
+						<div class="order-preview__grid"></div>
+						<div class="order-asset-placeholder order-asset-placeholder--model"
+							aria-label="محل قرارگیری پیش‌نمایش سه‌بعدی"></div>
+						<div class="order-preview__caption"><span class="order-preview__orb"></span><span>پیش‌نمایش مدل
+								پس از بررسی فایل نمایش داده می‌شود</span></div>
+					</div>
+					<div class="order-preview__footer"><span><i class="bi bi-info-circle"></i> هنوز فایلی انتخاب نشده
+							است</span><span class="order-preview__format">STL · OBJ · STEP</span></div>
+				</article>
+				<article class="order-benefits panel">
+					<div class="panel-heading panel-heading--compact">
+						<h2>چرا LayerLab؟</h2><i class="bi bi-stars"></i>
+					</div>
+					<div class="order-benefits__items">
+						<div class="order-benefit">
+							<span class="order-benefit__icon"><img src="public/images/order-img/icon_4_diamond.png" alt=""></span>
+							<strong>شخصی‌سازی واقعی</strong>
+						</div>
+						<div class="order-benefit">
+							<span class="order-benefit__icon"><img src="public/images/order-img/icon_3_gear.png" alt=""></span>
+							<strong>تخصص مهندسی</strong>
+						</div>
+						<div class="order-benefit">
+							<span class="order-benefit__icon"><img src="public/images/order-img/icon_1_lightning.png" alt=""></span>
+							<strong>فرآیند سریع</strong>
+						</div>
+						<div class="order-benefit">
+							<span class="order-benefit__icon"><img src="public/images/order-img/icon_2_shield.png" alt=""></span>
+							<strong>تولید متناسب با سفارش</strong>
+						</div>
+					</div>
+				</article>
+			</div>
+
+			<form class="order-form panel" id="customOrderForm" novalidate>
+				<div class="panel-heading">
+					<div>
+						<h2>جزئیات سفارش خود را مشخص کنید</h2>
+					</div><span class="order-required-note"><span>*</span> فیلدهای ضروری</span>
+				</div>
+				<fieldset class="order-fieldset">
+					<legend><span class="order-legend-icon"><i class="bi bi-grid"></i></span> انتخاب نوع خدمات <span
+							class="required">*</span></legend>
+					<div class="order-service-grid">
+						<button class="order-service is-selected" type="button" data-service="3d-print" aria-pressed="true"><span
+								class="order-service__icon"><i class="bi bi-box"></i></span><strong>چاپ سه‌بعدی</strong><small>تولید
+								قطعه و
+								نمونه</small><i class="bi bi-check-circle-fill order-service__check"></i></button>
+						<button class="order-service" type="button" data-service="cnc" aria-pressed="false"><span
+								class="order-service__icon"><i class="bi bi-router"></i></span><strong>ماشین‌کاری
+								CNC</strong><small>ماشین‌کاری قطعات</small><i
+								class="bi bi-check-circle-fill order-service__check"></i></button>
+						<button class="order-service" type="button" data-service="industrial-design" aria-pressed="false"><span
+								class="order-service__icon"><i class="bi bi-bezier2"></i></span><strong>طراحی
+								صنعتی</strong><small>طراحی از ایده تا مدل</small><i
+								class="bi bi-check-circle-fill order-service__check"></i></button>
+						<button class="order-service" type="button" data-service="industrial-assembly" aria-pressed="false"><span
+								class="order-service__icon"><i class="bi bi-boxes"></i></span><strong>تولید مجموعه صنعتی</strong><small>تولید و مونتاژ مجموعه</small><i
+								class="bi bi-check-circle-fill order-service__check"></i></button>
+						<button class="order-service" type="button" data-service="industrial-mold" aria-pressed="false">
+							<span class="order-service__icon">
+								<i class="bi bi-compass"></i>
+							</span>
+							<strong>طراحی قالب صنعتی</strong>
+							<small>طراحی و ساخت</small>
+							<i class="bi bi-check-circle-fill order-service__check"></i>
+						</button>
+						<button class="order-service" type="button" data-service="reverse-engineering" aria-pressed="false">
+							<span class="order-service__icon">
+								<i class="bi bi-gear"></i>
+							</span>
+							<strong>مهندسی معکوس</strong>
+							<small>ساخت از روی قطعه</small>
+							<i class="bi bi-check-circle-fill order-service__check"></i>
+						</button>
+					</div>
+					<input type="hidden" name="service" id="selectedService" value="3d-print">
+				</fieldset>
+				<div class="order-form__section-title">
+					<h3><i class="bi bi-card-text"></i> توضیحات سفارش</h3><span>خواسته‌ها و جزئیات موردنظرتان را
+						بنویسید.</span>
+				</div>
+				<div class="order-field"><label for="orderDescription">شرح سفارش <span
+							class="required">*</span></label><textarea id="orderDescription" name="description" maxlength="500"
+						placeholder="برای مثال: قصد دارم یک قطعه کاربردی با ابعاد مشخص و مقاومت مناسب برای استفاده روزمره تولید کنم..."
+						required></textarea>
+					<div class="order-field__meta"><small class="field-error"
+							data-error-for="orderDescription"></small><small><span id="descriptionCount">۰</span> / ۵۰۰
+							کاراکتر</small></div>
+				</div>
+				<div class="order-spec-grid">
+					<div class="order-field"><label for="orderQuantity">تعداد موردنیاز <span class="required">*</span></label>
+						<div class="order-quantity"><button type="button" class="order-quantity__btn" data-quantity="minus"
+								aria-label="کاهش تعداد"><i class="bi bi-dash"></i></button><input id="orderQuantity" name="quantity"
+								type="number" min="1" max="999" value="1" required><button type="button" class="order-quantity__btn"
+								data-quantity="plus" aria-label="افزایش تعداد"><i class="bi bi-plus"></i></button></div><small
+							class="field-error" data-error-for="orderQuantity"></small>
+					</div>
+					<div class="order-field"><label for="orderColor">رنگ دلخواه</label>
+						<div class="order-select-wrap"><select id="orderColor" name="color">
+								<option value="">انتخاب رنگ</option>
+								<option>مشکی</option>
+								<option>سفید</option>
+								<option>آبی</option>
+								<option>بنفش</option>
+								<option>قرمز</option>
+								<option>سایر / نیازمند مشاوره</option>
+							</select><i class="bi bi-palette"></i></div>
+					</div>
+					<div class="order-field order-field--dimensions"><label>ابعاد تقریبی
+							<small>(میلی‌متر)</small></label>
+						<div class="order-dimensions"><label><span>طول</span><input name="length" type="number" min="0"
+									placeholder="۰"></label><label><span>عرض</span><input name="width" type="number" min="0"
+									placeholder="۰"></label><label><span>ارتفاع</span><input name="height" type="number" min="0"
+									placeholder="۰"></label></div>
+					</div>
+				</div>
+				<div class="order-field order-upload-field">
+					<div class="order-upload-heading"><label for="orderFile">بارگذاری فایل
+							<small>(اختیاری)</small></label><span><i class="bi bi-cloud-arrow-up"></i> فایل طراحی یا
+							نمونه</span></div>
+					<label class="order-upload" for="orderFile" id="uploadDropzone" style="display: flex;"><input id="orderFile" name="file" type="file"
+							accept=".stl,.obj,.step,.stp,.iges,.igs,.pdf,.png,.jpg,.jpeg"><span class="order-upload__icon"><i
+								class="bi bi-cloud-arrow-up"></i></span><strong>برای انتخاب
+							فایل کلیک کنید یا فایل را اینجا رها کنید</strong><small>فرمت‌های مجاز: STL، OBJ، STEP، PDF،
+							PNG، JPG</small><span class="order-upload__selected" id="selectedFileName"></span></label><small
+						class="field-error" data-error-for="orderFile"></small>
+				</div>
+				<div class="order-form__footer">
+					<p><i class="bi bi-shield-lock"></i> اطلاعات و فایل‌های شما فقط برای بررسی و انجام سفارش استفاده
+						می‌شوند.</p><button class="btn btn-primary order-submit" type="submit"><span>ثبت درخواست
+							سفارش</span><i class="bi bi-send"></i></button>
+				</div>
+				<div class="order-feedback" id="orderFeedback" role="status" aria-live="polite"></div>
+			</form>
+		</section>
+	</main>
+	<footer class="layerlab-footer" id="footerSite"></footer>
+
+	<script src="public/js/page-loader.js"></script>
+<script src="public/js/global-toast.js"></script>
+<script src="public/js/public-Script.js"></script>
+	<script src="public/order-page/orderS.js"></script>
+</body>
+
+</html>
