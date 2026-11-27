@@ -35,7 +35,7 @@
 
 @font-face {
   font-family: "Vazirmatn";
-  src: url("../fonts/fontsVazirmatn/Vazirmatn-UI-FD-Thin.woff2") format("woff2");
+  src: url("public/fonts/fontsVazirmatn/Vazirmatn-UI-FD-Thin.woff2") format("woff2");
   font-weight: 100;
   font-style: normal;
   font-display: swap;
@@ -43,7 +43,7 @@
 
 @font-face {
   font-family: "Vazirmatn";
-  src: url("../fonts/fontsVazirmatn/Vazirmatn-UI-FD-ExtraLight.woff2") format("woff2");
+  src: url("public/fonts/fontsVazirmatn/Vazirmatn-UI-FD-ExtraLight.woff2") format("woff2");
   font-weight: 200;
   font-style: normal;
   font-display: swap;
@@ -51,7 +51,7 @@
 
 @font-face {
   font-family: "Vazirmatn";
-  src: url("../fonts/fontsVazirmatn/Vazirmatn-UI-FD-Light.woff2") format("woff2");
+  src: url("public/fonts/fontsVazirmatn/Vazirmatn-UI-FD-Light.woff2") format("woff2");
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -59,7 +59,7 @@
 
 @font-face {
   font-family: "Vazirmatn";
-  src: url("../fonts/fontsVazirmatn/Vazirmatn-UI-FD-Regular.woff2") format("woff2");
+  src: url("public/fonts/fontsVazirmatn/Vazirmatn-UI-FD-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -67,7 +67,7 @@
 
 @font-face {
   font-family: "Vazirmatn";
-  src: url("../fonts/fontsVazirmatn/Vazirmatn-UI-FD-Medium.woff2") format("woff2");
+  src: url("public/fonts/fontsVazirmatn/Vazirmatn-UI-FD-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -75,7 +75,7 @@
 
 @font-face {
   font-family: "Vazirmatn";
-  src: url("../fonts/fontsVazirmatn/Vazirmatn-UI-FD-SemiBold.woff2") format("woff2");
+  src: url("public/fonts/fontsVazirmatn/Vazirmatn-UI-FD-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -83,7 +83,7 @@
 
 @font-face {
   font-family: "Vazirmatn";
-  src: url("../fonts/fontsVazirmatn/Vazirmatn-UI-FD-Bold.woff2") format("woff2");
+  src: url("public/fonts/fontsVazirmatn/Vazirmatn-UI-FD-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -91,7 +91,7 @@
 
 @font-face {
   font-family: "Vazirmatn";
-  src: url("../fonts/fontsVazirmatn/Vazirmatn-UI-FD-ExtraBold.woff2") format("woff2");
+  src: url("public/fonts/fontsVazirmatn/Vazirmatn-UI-FD-ExtraBold.woff2") format("woff2");
   font-weight: 800;
   font-style: normal;
   font-display: swap;
@@ -99,7 +99,7 @@
 
 @font-face {
   font-family: "Vazirmatn";
-  src: url("../fonts/fontsVazirmatn/Vazirmatn-UI-FD-Black.woff2") format("woff2");
+  src: url("public/fonts/fontsVazirmatn/Vazirmatn-UI-FD-Black.woff2") format("woff2");
   font-weight: 900;
   font-style: normal;
   font-display: swap;
